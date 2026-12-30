@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 740" width="1080" height="740" lang="vi">
+<title>Luồng trang trong portfolio của Linh</title>
+<desc>Menu dùng chung trên sáu trang. Từ Projects vào All work. Hai trang chi tiết trở về đúng thẻ. Stories và Learning có đường về All work.</desc>
+<defs>
+ <marker id="tip" orient="auto-start-reverse" markerWidth="8" markerHeight="8" refX="6" refY="4"><path d="M0 0L7 4L0 8Z" fill="#47754a"/></marker>
+ <style>
+ text{font:17px Arial,sans-serif;fill:#203b2a;text-anchor:middle}
+ .title{font-size:32px;font-weight:bold;text-anchor:start}
+ .b{font-size:21px;font-weight:bold}
+ .muted{fill:#416342;font-size:16px}
+ .line{fill:none;stroke:#47754a;stroke-width:2;marker-end:url(#tip)}
+ .both{marker-start:url(#tip)}
+ rect{fill:#fffef8;stroke:#a7bb99}
+ a:hover rect{stroke:#203b2a;stroke-width:3}
+ </style>
+</defs>
+<rect width="1080" height="740" style="fill:#faf8ed;stroke:none"/>
+<text class="title" x="40" y="54">Linh Nguyen · Sơ đồ 6 trang</text>
+<text x="40" y="88" style="text-anchor:start">Menu chung trên mọi trang. Bấm tên trang trong sơ đồ để mở bản xem trước.</text>
+<a href="../"><rect x="40" y="116" width="1000" height="78" rx="12" style="fill:#203b2a"/>
+<text class="b" x="540" y="147" style="fill:white">pling · Trang chủ</text>
+<text x="540" y="175" style="fill:#dfebd0">Experience　 ·　 Projects　 ·　 About</text></a>
+<path class="line" d="M190 194V260"/><path class="line" d="M540 194V260"/><path class="line" d="M890 194V260"/>
+<a href="../#experience"><rect x="40" y="262" width="300" height="94" rx="12"/>
+<text class="b" x="190" y="295">Experience</text><text x="190" y="327">Pika · Minerva Admissions</text></a>
+<a href="../#projects"><rect x="390" y="262" width="300" height="94" rx="12"/>
+<text class="b" x="540" y="295">Projects</text><text x="540" y="327">4 dự án nổi bật</text></a>
+<a href="../#about"><rect x="740" y="262" width="300" height="94" rx="12"/>
+<text class="b" x="890" y="295">About</text><text x="890" y="327">Ảnh · Câu chuyện · Học tập</text></a>
+<path class="line both" d="M540 360V430"/>
+<text class="muted" x="422" y="400">More projects →</text>
+<path class="line" d="M890 356V430"/>
+<path class="line" d="M970 356V390H1056V648H1043"/>
+<text class="muted" x="190" y="390">Mở tại chỗ, có thể xem cả hai</text>
+<text class="muted" x="190" y="414">#pika · #admissions</text>
+<a href="../work.html"><rect x="390" y="432" width="300" height="100" rx="12" style="fill:#e0ebcf"/>
+<text x="540" y="464" class="b">All work · work.html</text><text x="540" y="493">Products · Community</text><text class="muted" x="540" y="517">Lật thẻ · Xem ảnh gốc</text></a>
+<a href="../voice.html"><rect x="740" y="432" width="300" height="100" rx="12"/>
+<text x="890" y="471" class="b">Stories · voice.html</text><text x="890" y="501">Nhiếp ảnh và diễn thuyết</text></a>
+<a href="../learn.html"><rect x="740" y="603" width="300" height="94" rx="12"/>
+<text x="890" y="639" class="b">Learning · learn.html</text><text x="890" y="667">Nhật ký học tập</text></a>
+<path class="line" d="M740 477H694"/><path class="line" d="M740 648H715V507H694"/>
+<path class="line both" d="M540 536V599"/><path class="line both" d="M386 481H190V599"/>
+<text class="muted" x="290" y="586">Quay lại #teachmap</text>
+<text class="muted" x="423" y="557">Quay lại #xanhinsights</text>
+<a href="../teachmap.html"><rect x="40" y="603" width="300" height="94" rx="12" style="fill:#f5e6cd"/>
+<text x="190" y="639" class="b">TeachMap</text><text x="190" y="667">teachmap.html</text></a>
+<a href="../xanhinsights.html"><rect x="390" y="603" width="300" height="94" rx="12" style="fill:#f5e6cd"/>
+<text x="540" y="639" class="b">XanhInsights</text><text x="540" y="667">xanhinsights.html</text></a>
+</svg>

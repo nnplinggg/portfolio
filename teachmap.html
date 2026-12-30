@@ -4,98 +4,33 @@
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>TeachMap — Case Study</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+
   <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
-  <script id="tailwind-config">
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            "surface-container-low": "#f1f1da",
-            "secondary-fixed": "#e2e2d5",
-            "surface-bright": "#f7f7e3",
-            "secondary-fixed-dim": "#c3c3b8",
-            "on-secondary-fixed-variant": "#424240",
-            "on-secondary": "#ffffff",
-            "surface-container-highest": "#dcdcbc",
-            "on-error": "#ffffff",
-            "on-tertiary-container": "#ffb6c8",
-            "primary": "#1d4626",
-            "inverse-primary": "#a4d2a6",
-            "on-tertiary-fixed": "#370b1b",
-            "outline-variant": "#bdbdb2",
-            "on-primary": "#ffffff",
-            "inverse-surface": "#2d2d22",
-            "primary-container": "#355e3b",
-            "surface-dim": "#d5d5b8",
-            "on-secondary-fixed": "#1b1b18",
-            "error": "#ba1a1a",
-            "primary-fixed-dim": "#a4d2a6",
-            "on-tertiary-fixed-variant": "#6b3646",
-            "secondary-container": "#ddddd0",
-            "surface-container-high": "#e4e4ca",
-            "on-primary-fixed-variant": "#274f2e",
-            "outline": "#6b6b60",
-            "surface-variant": "#dcdcbc",
-            "surface-tint": "#3e6844",
-            "primary-fixed": "#bfeec1",
-            "on-primary-fixed": "#002109",
-            "on-error-container": "#93000a",
-            "tertiary-container": "#7c4454",
-            "surface": "#f7f7e3",
-            "error-container": "#ffdad6",
-            "background": "#f7f7e3",
-            "on-surface-variant": "#404040",
-            "on-surface": "#191910",
-            "tertiary-fixed-dim": "#fcb2c5",
-            "secondary": "#5a5a55",
-            "on-tertiary": "#ffffff",
-            "on-background": "#191910",
-            "inverse-on-surface": "#f0f0e0",
-            "tertiary-fixed": "#ffd9e1",
-            "on-primary-container": "#a8d6a9",
-            "surface-container-lowest": "#ffffff",
-            "on-secondary-container": "#5d5d58",
-            "tertiary": "#612d3d",
-            "surface-container": "#eaeade"
-          },
-          fontFamily: {
-            "headline": ["Libre Caslon Text", "serif"],
-            "body": ["Montserrat", "sans-serif"],
-            "label": ["Nunito Sans", "sans-serif"],
-          },
-          borderRadius: {
-            DEFAULT: "0.5rem",
-            lg: "1rem",
-            xl: "1.5rem",
-            full: "9999px",
-          },
-        },
-      },
-    };
-  </script>
-  <style>
+
+  <link rel="icon" href="images/sprout.svg">
+<link rel="stylesheet" href="reading-utilities.css">
+<link rel="stylesheet" href="site.css">
+<style>
     * { box-sizing: border-box; }
 
     .material-symbols-outlined {
       font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
     }
 
-    body { background: #f7f7e3; color: #191910; font-family: "Montserrat", sans-serif; }
+    body { background: #faf8ed; color: #203b2a; font-family: Nunito, sans-serif; }
 
     /* ── STICKY NAV ── */
     .sticky-nav {
       position: sticky; top: 0; z-index: 50;
-      background: rgba(247,247,227,0.92); backdrop-filter: blur(12px);
+      background: rgba(250,248,237,0.92); backdrop-filter: blur(12px);
       border-bottom: 1px solid rgba(189,189,178,0.3);
     }
 
     /* ── HERO ── */
-    .hero-bg { background: #1d4626; position: relative; overflow: hidden; }
+    .hero-bg { background: #203b2a; position: relative; overflow: hidden; }
     .hero-bg-img {
       position: absolute; inset: 0;
       background-image: url('images/projects/teachmap/teachmap.jpg');
@@ -116,52 +51,52 @@
 
     /* ── TYPOGRAPHY ── */
     .section-label {
-      font-family: "Nunito Sans", sans-serif; font-size: 10px; font-weight: 700;
+      font-family: Nunito, sans-serif; font-size: 10px; font-weight: 700;
       letter-spacing: 0.25em; text-transform: uppercase; color: rgba(29,70,38,0.5); margin-bottom: 1rem;
     }
     .section-label-light { color: rgba(164,210,166,0.45); }
 
     /* ── CARDS ── */
-    .card { background: #eaeade; border-radius: 1rem; border: 1px solid rgba(189,189,178,0.3); }
-    .card-dark { background: #1d4626; border-radius: 1rem; border: 1px solid rgba(164,210,166,0.15); color: white; }
+    .card { background: #e0ebcf; border-radius: 1rem; border: 1px solid rgba(189,189,178,0.3); }
+    .card-dark { background: #203b2a; border-radius: 1rem; border: 1px solid rgba(164,210,166,0.15); color: white; }
 
     /* ── TAG PILLS ── */
     .tag-pill {
       display: inline-block;
       padding: 2px 10px; border-radius: 999px; font-size: 10px; letter-spacing: 0.06em;
-      font-family: "Nunito Sans", sans-serif; font-weight: 600;
-      background: #eaeade; color: #404040; border: 1px solid rgba(189,189,178,0.25);
+      font-family: Nunito, sans-serif; font-weight: 600;
+      background: #e0ebcf; color: #404040; border: 1px solid rgba(189,189,178,0.25);
     }
     .tag-pill-green {
       display: inline-block;
       padding: 2px 10px; border-radius: 999px; font-size: 10px; letter-spacing: 0.06em;
-      font-family: "Nunito Sans", sans-serif; font-weight: 600;
-      background: rgba(191,238,193,0.15); color: #1d4626;
+      font-family: Nunito, sans-serif; font-weight: 600;
+      background: rgba(191,238,193,0.15); color: #203b2a;
       border: 1px solid rgba(191,238,193,0.5);
     }
 
     /* ── TABLE ── */
     table { width: 100%; border-collapse: collapse; }
-    th { font-family: "Nunito Sans", sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #404040; padding: 10px 16px; text-align: left; background: #e4e4ca; border-bottom: 1px solid rgba(189,189,178,0.4); }
-    td { font-family: "Montserrat", sans-serif; font-size: 12px; color: #404040; padding: 10px 16px; border-bottom: 1px solid rgba(189,189,178,0.2); vertical-align: top; }
+    th { font-family: Nunito, sans-serif; font-size: 10px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: #404040; padding: 10px 16px; text-align: left; background: #e4e4ca; border-bottom: 1px solid rgba(189,189,178,0.4); }
+    td { font-family: Nunito, sans-serif; font-size: 12px; color: #404040; padding: 10px 16px; border-bottom: 1px solid rgba(189,189,178,0.2); vertical-align: top; }
     tr:last-child td { border-bottom: none; }
     tr:hover td { background: rgba(189,189,178,0.1); }
 
     /* ── THOUGHT BUBBLES ── */
     .thought-container { position: relative; cursor: pointer; }
     .thought-trigger {
-      background: #eaeade; border: 1.5px solid rgba(189,189,178,0.4); border-radius: 1rem;
+      background: #e0ebcf; border: 1.5px solid rgba(189,189,178,0.4); border-radius: 1rem;
       padding: 1rem 1.25rem; transition: all 0.25s ease;
       position: relative; min-height: 110px;
     }
     .thought-trigger:hover { background: #e4e4ca; border-color: rgba(29,70,38,0.3); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(29,70,38,0.08); }
-    .thought-trigger.active { background: #1d4626; border-color: transparent; }
+    .thought-trigger.active { background: #203b2a; border-color: transparent; }
     .thought-trigger.active * { color: white !important; }
     .thought-trigger.active .thought-tag { background: rgba(164,210,166,0.15) !important; color: rgba(164,210,166,0.9) !important; border-color: rgba(164,210,166,0.25) !important; }
 
     .thought-bubble {
       display: none; position: absolute; left: 0; right: 0; z-index: 10;
-      background: #1d4626; border-radius: 1rem; padding: 1.25rem 1.5rem;
+      background: #203b2a; border-radius: 1rem; padding: 1.25rem 1.5rem;
       border: 1px solid rgba(164,210,166,0.2); margin-top: 8px;
       box-shadow: 0 12px 40px rgba(0,0,0,0.15);
     }
@@ -169,7 +104,7 @@
       content: ""; position: absolute; top: -8px; left: 32px;
       width: 0; height: 0;
       border-left: 8px solid transparent; border-right: 8px solid transparent;
-      border-bottom: 8px solid #1d4626;
+      border-bottom: 8px solid #203b2a;
     }
     .thought-bubble.show { display: block; animation: bubbleIn 0.2s ease; }
     @keyframes bubbleIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -203,67 +138,48 @@
       display: inline-flex; align-items: center; gap: 6px;
       padding: 5px 12px; border-radius: 999px;
       background: rgba(29,70,38,0.08); border: 1px solid rgba(29,70,38,0.2);
-      font-family: 'Nunito Sans', sans-serif; font-size: 11px; font-weight: 700;
-      letter-spacing: 0.04em; color: #1d4626;
+      font-family: Nunito, sans-serif; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.04em; color: #203b2a;
       animation: hint-float 1.6s ease-in-out infinite;
       transition: opacity 0.4s; user-select: none; cursor: default;
     }
     .interaction-hint.hidden { animation: hint-fade-out 0.4s forwards; }
     .interaction-hint .hint-icon { font-size: 14px; }
 
-    .resp-node {
-      position: relative; cursor: pointer;
-      background: #eaeade; border: 1px solid rgba(189,189,178,0.3); border-radius: 0.75rem;
-      padding: 0.75rem 1rem; transition: all 0.2s;
-      flex: 1; min-width: 0;
-    }
-    .resp-node:hover, .resp-node.active { background: #1d4626; border-color: transparent; }
-    .resp-node:hover *, .resp-node.active * { color: white !important; }
-    .resp-tooltip {
-      display: none; position: absolute; top: calc(100% + 10px); left: 50%; transform: translateX(-50%);
-      width: 220px; background: #191910; border-radius: 0.75rem; padding: 0.875rem;
-      z-index: 20; box-shadow: 0 8px 30px rgba(0,0,0,0.2);
-    }
-    .resp-tooltip::before {
-      content: ""; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
-      border: 6px solid transparent; border-bottom-color: #191910;
-    }
-    .resp-node:hover .resp-tooltip, .resp-node.active .resp-tooltip { display: block; animation: bubbleIn 0.15s ease; }
-
     /* ── USE CASE CARDS ── */
     .uc-card {
-      background: #eaeade; border-radius: 1.25rem; overflow: hidden;
+      background: #e0ebcf; border-radius: 1.25rem; overflow: hidden;
       border: 1px solid rgba(189,189,178,0.3); transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
     .uc-card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.08); }
     .uc-img-placeholder {
       width: 100%; aspect-ratio: 16/9; background: #e4e4ca;
       display: flex; align-items: center; justify-content: center;
-      font-family: "Nunito Sans", sans-serif; font-size: 11px; color: rgba(64,64,64,0.4);
+      font-family: Nunito, sans-serif; font-size: 11px; color: rgba(64,64,64,0.4);
       letter-spacing: 0.1em; text-transform: uppercase;
     }
 
     /* ── JSON BLOCK ── */
-    .json-wrap { background: #191910; border-radius: 1rem; padding: 1.5rem; font-family: "Courier New", monospace; font-size: 12px; line-height: 1.7; color: #a4d2a6; overflow-x: auto; }
+    .json-wrap { background: #203b2a; border-radius: 1rem; padding: 1.5rem; font-family: "Courier New", monospace; font-size: 12px; line-height: 1.7; color: #a4d2a6; overflow-x: auto; }
     .json-key { color: #a4d2a6; }
     .json-str { color: #f7c87a; }
     .json-num { color: #7ecfff; }
     .json-label {
       display: inline-block; background: rgba(164,210,166,0.12); color: rgba(164,210,166,0.8);
       border: 1px solid rgba(164,210,166,0.2); border-radius: 999px;
-      font-family: "Nunito Sans", sans-serif; font-size: 10px; font-weight: 600;
+      font-family: Nunito, sans-serif; font-size: 10px; font-weight: 600;
       padding: 1px 8px; letter-spacing: 0.05em; margin-left: 8px; vertical-align: middle;
     }
 
     /* ── STAT COUNTER ── */
     .stat-num {
-      font-family: "Libre Caslon Text", serif; font-size: 3rem; font-weight: 700;
-      color: #1d4626; line-height: 1;
+      font-family: Nunito, sans-serif; font-size: 3rem; font-weight: 700;
+      color: #203b2a; line-height: 1;
     }
 
     /* ── PRIORITY BADGES ── */
-    .priority-badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-family: "Nunito Sans", sans-serif; font-size: 10px; font-weight: 700; }
-    .p-high { background: rgba(29,70,38,0.1); color: #1d4626; border: 1px solid rgba(29,70,38,0.2); }
+    .priority-badge { display: inline-block; padding: 1px 8px; border-radius: 999px; font-family: Nunito, sans-serif; font-size: 10px; font-weight: 700; }
+    .p-high { background: rgba(29,70,38,0.1); color: #203b2a; border: 1px solid rgba(29,70,38,0.2); }
     .p-med  { background: rgba(97,45,61,0.08); color: #612d3d; border: 1px solid rgba(97,45,61,0.2); }
     .p-low  { background: rgba(189,189,178,0.3); color: #404040; border: 1px solid rgba(189,189,178,0.5); }
 
@@ -282,24 +198,46 @@
 
     blockquote {
       border-left: 3px solid #a4d2a6; padding-left: 1.25rem;
-      font-family: "Libre Caslon Text", serif; font-style: italic; color: #1d4626;
+      font-family: Nunito, sans-serif; font-style: italic; color: #203b2a;
     }
 
     /* ── STEP BADGE ── */
     .step-badge {
       display: inline-flex; align-items: center; justify-content: center;
       width: 28px; height: 28px; border-radius: 50%;
-      background: #1d4626; color: #a4d2a6;
-      font-family: "Nunito Sans", sans-serif; font-size: 11px; font-weight: 700; flex-shrink: 0;
+      background: #203b2a; color: #a4d2a6;
+      font-family: Nunito, sans-serif; font-size: 11px; font-weight: 700; flex-shrink: 0;
     }
   </style>
+<link rel="stylesheet" href="reading.css">
 </head>
-<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<body class="reading bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
 
 <!-- ── NAV ── -->
-<nav class="sticky-nav">
+<header class="site-head">
+      <a class="logo" href="./" aria-label="pling home"
+        ><svg viewBox="0 0 18 17" aria-hidden="true">
+          <path fill="#385e3e" d="M0 3h7v2h2v2h1V3h2V1h6v6h-2v2h-5v2H9v5H7v-6H3V8H1V6H0z" />
+          <path fill="#9bc65d" d="M2 5h4v1h1v2H4V7H2zm10-1h2V3h2v3h-2v1h-2z" /></svg
+        >pling</a
+      >
+      <nav aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="./#projects">Projects</a>
+        <a aria-current="location" href="work.html">All work</a>
+        <a href="./#about">About</a>
+        <a href="voice.html">Stories</a>
+        <a href="learn.html">Learning</a>
+        <a
+          class="resume"
+          href="https://drive.google.com/file/d/1wdowQpkSkjEyhA5aJ0UiqxoJsRbc7VKS/view?usp=sharing"
+          >Résumé <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+<nav class="sticky-nav" aria-label="Case study">
   <div class="max-w-screen-xl mx-auto px-6 py-3 flex items-center justify-between">
-    <a href="work.html" class="inline-flex items-center gap-2 font-label text-xs tracking-widest uppercase text-on-surface-variant hover:text-primary transition-colors">
+    <a href="work.html#teachmap" class="inline-flex items-center gap-2 font-label text-xs tracking-widest uppercase text-on-surface-variant hover:text-primary transition-colors">
       <span class="material-symbols-outlined text-base">arrow_back</span>
       Back to Work
     </a>
@@ -317,7 +255,7 @@
   </div>
 </nav>
 
-<!-- ── HERO ── -->
+<main>
 <section class="hero-bg py-24 md:py-32">
   <div class="hero-bg-img"></div>
   <div class="dot-grid"></div>
@@ -327,7 +265,7 @@
         Teach<span style="color:#a4d2a6;">Map</span>
       </h1>
       <p class="font-body text-base text-white/70 leading-relaxed max-w-2xl mb-4">
-        Vietnam has 5,091 surplus teachers coexisting with a shortage of 62,877 in remote, mountainous areas. This means thousands of children never have access to subjects like English or IT.
+        Viet Nam has 5,091 surplus teachers coexisting with a shortage of 62,877 in remote, mountainous areas. This means thousands of children never have access to subjects like English or IT.
       </p>
       <p class="font-body text-sm text-white/50 leading-relaxed max-w-xl">
         TeachMap is an equitable teacher allocation optimization system for provincial education officers — built around a Min-Cost Max-Flow algorithm and a government-grade interface designed to replace Excel spreadsheets and phone calls.
@@ -419,7 +357,7 @@
     <div class="card p-6 mb-6 reveal">
       <div class="flex items-center justify-between mb-6">
         <div class="font-body text-base font-semibold text-on-surface">Before and after TeachMap</div>
-        <button id="toggle-flow" onclick="toggleFlow()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full font-label text-xs font-semibold tracking-widest uppercase transition-all border" style="background:#1d4626;border-color:rgba(164,210,166,0.3);color:#a4d2a6;">
+        <button id="toggle-flow" onclick="toggleFlow()" class="inline-flex items-center gap-2 px-4 py-2 rounded-full font-label text-xs font-semibold tracking-widest uppercase transition-all border" style="background:#203b2a;border-color:rgba(164,210,166,0.3);color:#a4d2a6;">
           Show corrected flow ↻
         </button>
       </div>
@@ -493,9 +431,9 @@
           <div class="flex flex-col gap-3 items-center justify-center pt-8">
             <div class="font-label text-[10px] tracking-widest uppercase text-primary/60 mb-1">TeachMap optimizer</div>
             <div class="flex flex-col gap-2 w-full">
-              <div class="flex items-center gap-1"><div class="h-px flex-1" style="background:rgba(29,70,38,0.4)"></div><span style="color:#1d4626;font-size:10px;">→ remote ✓</span></div>
-              <div class="flex items-center gap-1"><div class="h-px flex-1" style="background:rgba(29,70,38,0.4)"></div><span style="color:#1d4626;font-size:10px;">→ remote ✓</span></div>
-              <div class="flex items-center gap-1"><div class="h-px flex-1" style="background:rgba(29,70,38,0.4)"></div><span style="color:#1d4626;font-size:10px;">→ optimized ✓</span></div>
+              <div class="flex items-center gap-1"><div class="h-px flex-1" style="background:rgba(29,70,38,0.4)"></div><span style="color:#203b2a;font-size:10px;">→ remote ✓</span></div>
+              <div class="flex items-center gap-1"><div class="h-px flex-1" style="background:rgba(29,70,38,0.4)"></div><span style="color:#203b2a;font-size:10px;">→ remote ✓</span></div>
+              <div class="flex items-center gap-1"><div class="h-px flex-1" style="background:rgba(29,70,38,0.4)"></div><span style="color:#203b2a;font-size:10px;">→ optimized ✓</span></div>
             </div>
             <div class="text-center mt-2">
               <div class="font-headline text-2xl text-primary font-bold">↑ coverage</div>
@@ -562,7 +500,7 @@
           <div class="border-t border-outline-variant/20 pt-3">
             <div class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant/40 mb-2">Remote Reality · Hà Giang</div>
             <div class="flex items-center gap-2">
-              <div class="flex items-center justify-center rounded-xl font-headline text-base font-bold text-white w-9 h-9 flex-shrink-0" style="background:#1d4626;">1</div>
+              <div class="flex items-center justify-center rounded-xl font-headline text-base font-bold text-white w-9 h-9 flex-shrink-0" style="background:#203b2a;">1</div>
               <div class="font-label text-[10px] text-on-surface-variant/55 flex-shrink-0">English<br>teacher</div>
               <span class="font-label text-xs text-on-surface-variant/25 mx-0.5">→</span>
               <div class="flex flex-wrap gap-[3px] flex-1">
@@ -843,86 +781,16 @@
 <section id="process" class="bg-surface-container py-20">
   <div class="max-w-screen-xl mx-auto px-6">
     <h2 class="font-headline text-4xl text-on-surface tracking-tight mb-3 reveal">What I built</h2>
-    <p class="font-body text-sm text-on-surface-variant mb-4 reveal max-w-xl">Hover each node for more details</p>
-    <div class="mb-8 reveal">
-      <span id="node-hint" class="interaction-hint">
-        <span class="material-symbols-outlined hint-icon" style="font-variation-settings:'FILL' 1,'wght' 400;">arrow_forward</span>
-        hover the nodes
-      </span>
-    </div>
-
-    <div class="flex flex-wrap gap-3 reveal">
-      <div class="resp-node">
-        <div class="font-label text-[10px] tracking-widest uppercase text-primary/50 mb-0.5">01</div>
-        <div class="font-body text-xs font-semibold text-on-surface">Problem Definition</div>
-        <div class="resp-tooltip">
-          <div class="font-label text-[10px] tracking-widest uppercase text-inverse-primary/50 mb-1">What I did</div>
-          <div class="font-body text-xs text-white/80 leading-relaxed">Reframed surplus/shortage paradox as a placement logic failure, not a supply gap. This changed what the system needed to optimize for and how it communicated results to government users.</div>
-        </div>
-      </div>
-      <div class="flex items-center text-outline-variant/40 font-body text-lg">→</div>
-      <div class="resp-node">
-        <div class="font-label text-[10px] tracking-widest uppercase text-primary/50 mb-0.5">02</div>
-        <div class="font-body text-xs font-semibold text-on-surface">Scope Design</div>
-        <div class="resp-tooltip">
-          <div class="font-label text-[10px] tracking-widest uppercase text-inverse-primary/50 mb-1">What I did</div>
-          <div class="font-body text-xs text-white/80 leading-relaxed">Defined Tier 1 (intra-district) vs Tier 2 (cross-district) boundary. Scoped the system to the itinerant teacher pool — 5–15% of workforce — as the tractable intervention point.</div>
-        </div>
-      </div>
-      <div class="flex items-center text-outline-variant/40 font-body text-lg">→</div>
-      <div class="resp-node">
-        <div class="font-label text-[10px] tracking-widest uppercase text-primary/50 mb-0.5">03</div>
-        <div class="font-body text-xs font-semibold text-on-surface">Use Case Design</div>
-        <div class="resp-tooltip">
-          <div class="font-label text-[10px] tracking-widest uppercase text-inverse-primary/50 mb-1">What I did</div>
-          <div class="font-body text-xs text-white/80 leading-relaxed">Designed 3 use cases with distinct trigger logic, input conditions, and output formats — Annual Planning, Emergency Reallocation, and Equity Audit — each serving different stakeholder needs.</div>
-        </div>
-      </div>
-      <div class="flex items-center text-outline-variant/40 font-body text-lg">→</div>
-      <div class="resp-node">
-        <div class="font-label text-[10px] tracking-widest uppercase text-primary/50 mb-0.5">04</div>
-        <div class="font-body text-xs font-semibold text-on-surface">Data Architecture</div>
-        <div class="resp-tooltip">
-          <div class="font-label text-[10px] tracking-widest uppercase text-inverse-primary/50 mb-1">What I did</div>
-          <div class="font-body text-xs text-white/80 leading-relaxed">Defined CSV schemas for teachers and schools. Generated synthetic data for Hà Giang and Lai Châu via Python pipeline — province-prefixed IDs, flat demand columns, non-diacritic names for encoding safety.</div>
-        </div>
-      </div>
-      <div class="flex items-center text-outline-variant/40 font-body text-lg">→</div>
-      <div class="resp-node">
-        <div class="font-label text-[10px] tracking-widest uppercase text-primary/50 mb-0.5">05</div>
-        <div class="font-body text-xs font-semibold text-on-surface">Integration Schema</div>
-        <div class="resp-tooltip">
-          <div class="font-label text-[10px] tracking-widest uppercase text-inverse-primary/50 mb-1">What I did</div>
-          <div class="font-body text-xs text-white/80 leading-relaxed">Authored the JSON request/response contract between frontend and algorithm team. This prevented dependency bottlenecks and let both tracks run in parallel throughout the sprint.</div>
-        </div>
-      </div>
-      <div class="flex items-center text-outline-variant/40 font-body text-lg">→</div>
-      <div class="resp-node">
-        <div class="font-label text-[10px] tracking-widest uppercase text-primary/50 mb-0.5">06</div>
-        <div class="font-body text-xs font-semibold text-on-surface">UI Prototyping</div>
-        <div class="resp-tooltip">
-          <div class="font-label text-[10px] tracking-widest uppercase text-inverse-primary/50 mb-1">What I did</div>
-          <div class="font-body text-xs text-white/80 leading-relaxed">Built full HTML/CSS 3-panel interface for all use cases — designed for a Sở officer in their 40s-50s, comfortable with Excel. Not a data scientist. The UI's job was to make the optimization output feel like a decision the officer made, not a machine.</div>
-        </div>
-      </div>
-      <div class="flex items-center text-outline-variant/40 font-body text-lg">→</div>
-      <div class="resp-node">
-        <div class="font-label text-[10px] tracking-widest uppercase text-primary/50 mb-0.5">07</div>
-        <div class="font-body text-xs font-semibold text-on-surface">Research & Docs</div>
-        <div class="resp-tooltip">
-          <div class="font-label text-[10px] tracking-widest uppercase text-inverse-primary/50 mb-1">What I did</div>
-          <div class="font-body text-xs text-white/80 leading-relaxed">Evidence-based problem analysis from MOET national statistics, UNICEF Vietnam country reports, World Bank Human Capital assessments, and academic research on teacher attrition in mountainous provinces.</div>
-        </div>
-      </div>
-      <div class="flex items-center text-outline-variant/40 font-body text-lg">→</div>
-      <div class="resp-node">
-        <div class="font-label text-[10px] tracking-widest uppercase text-primary/50 mb-0.5">08</div>
-        <div class="font-body text-xs font-semibold text-on-surface">Pitch Strategy</div>
-        <div class="resp-tooltip">
-          <div class="font-label text-[10px] tracking-widest uppercase text-inverse-primary/50 mb-1">What I did</div>
-          <div class="font-body text-xs text-white/80 leading-relaxed">12-slide deck with story-first arc. Opened with a personal experience learning English, contrasted against a highland child with no English teacher due to placement failure. Audience-segmented talking points for judges, NGOs, and government.</div>
-        </div>
-      </div>
+    <p class="font-body text-sm text-on-surface-variant mb-4 reveal max-w-xl">Open a step to see my contribution.</p>
+    <div class="steps">
+      <details><summary>01 · Problem Definition</summary><p>Reframed surplus/shortage paradox as a placement logic failure, not a supply gap. This changed what the system needed to optimize for and how it communicated results to government users.</p></details>
+      <details><summary>02 · Scope Design</summary><p>Defined Tier 1 (intra-district) vs Tier 2 (cross-district) boundary. Scoped the system to the itinerant teacher pool — 5–15% of workforce — as the tractable intervention point.</p></details>
+      <details><summary>03 · Use Case Design</summary><p>Designed 3 use cases with distinct trigger logic, input conditions, and output formats — Annual Planning, Emergency Reallocation, and Equity Audit — each serving different stakeholder needs.</p></details>
+      <details><summary>04 · Data Architecture</summary><p>Defined CSV schemas for teachers and schools. Generated synthetic data for Hà Giang and Lai Châu via Python pipeline — province-prefixed IDs, flat demand columns, non-diacritic names for encoding safety.</p></details>
+      <details><summary>05 · Integration Schema</summary><p>Authored the JSON request/response contract between frontend and algorithm team. This prevented dependency bottlenecks and let both tracks run in parallel throughout the sprint.</p></details>
+      <details><summary>06 · UI Prototyping</summary><p>Built full HTML/CSS 3-panel interface for all use cases — designed for a Sở officer in their 40s-50s, comfortable with Excel. Not a data scientist. The UI's job was to make the optimization output feel like a decision the officer made, not a machine.</p></details>
+      <details><summary>07 · Research & Docs</summary><p>Evidence-based problem analysis from MOET national statistics, UNICEF Viet Nam country reports, World Bank Human Capital assessments, and academic research on teacher attrition in mountainous provinces.</p></details>
+      <details><summary>08 · Pitch Strategy</summary><p>12-slide deck with story-first arc. Opened with a personal experience learning English, contrasted against a highland child with no English teacher due to placement failure. Audience-segmented talking points for judges, NGOs, and government.</p></details>
     </div>
   </div>
 </section>
@@ -1113,7 +981,7 @@
         <div class="pt-3 border-t border-white/10"><div class="font-label text-[10px] tracking-widest uppercase text-inverse-primary/50 mb-1">What they needed to believe</div><div class="font-body text-xs text-white/60">This could actually work in production, not just in a hackathon demo</div></div>
       </div>
 
-      <div class="card-dark p-6" style="background:#355e3b;">
+      <div class="card-dark p-6" style="background:#3e6c42;">
         <div class="flex items-center gap-2 mb-4">
           <span class="material-symbols-outlined text-inverse-primary" style="font-size:18px;">volunteer_activism</span>
           <div class="font-body text-sm font-semibold text-white">NGOs / UNICEF</div>
@@ -1143,7 +1011,7 @@
 
     <div class="grid grid-cols-2 md:grid-cols-4 gap-6 mb-12 reveal">
       <div class="text-center">
-        <div class="stat-num" data-target="3">0</div>
+        <div class="stat-num">3</div>
         <div class="font-label text-xs text-on-surface-variant/60 tracking-wide mt-2">Use cases shipped</div>
       </div>
       <div class="text-center">
@@ -1151,11 +1019,11 @@
         <div class="font-label text-xs text-on-surface-variant/60 tracking-wide mt-2">Fully functional optimization engine</div>
       </div>
       <div class="text-center">
-        <div class="stat-num" data-target="51">0</div>
+        <div class="stat-num">51</div>
         <div class="font-label text-xs text-on-surface-variant/60 tracking-wide mt-2">Provinces — replicable architecture</div>
       </div>
       <div class="text-center">
-        <div class="stat-num" data-target="12">0</div>
+        <div class="stat-num">12</div>
         <div class="font-label text-xs text-on-surface-variant/60 tracking-wide mt-2">Pitch deck slides</div>
       </div>
     </div>
@@ -1211,7 +1079,7 @@
           <span class="material-symbols-outlined text-base">code</span>
           GitHub Repo
         </a>
-        <a href="work.html" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white px-6 py-3 rounded-full font-label text-xs font-semibold tracking-widest uppercase transition-colors border border-white/15">
+        <a href="work.html#teachmap" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/15 text-white px-6 py-3 rounded-full font-label text-xs font-semibold tracking-widest uppercase transition-colors border border-white/15">
           <span class="material-symbols-outlined text-base">arrow_back</span>
           Back to Work
         </a>
@@ -1221,30 +1089,11 @@
 </section>
 
 <!-- ── FOOTER ── -->
-<footer class="w-full pt-16 pb-10 bg-surface-container border-t border-outline-variant/10">
-  <div class="flex flex-col md:flex-row justify-between items-start px-12 max-w-screen-xl mx-auto gap-12">
-    <div class="max-w-xs">
-      <a href="index.html" class="font-headline text-xl mb-4 block text-primary">pling's portfolio</a>
-      <p class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant/70">© pling's portfolio</p>
-    </div>
-    <div class="flex flex-wrap gap-12">
-      <div class="space-y-4">
-        <p class="font-label text-xs font-bold tracking-[0.3em] uppercase text-primary">Explore</p>
-        <div class="flex flex-col gap-2 font-label text-xs tracking-widest uppercase text-on-surface-variant">
-          <a class="hover:text-primary transition-all" href="index.html#about">About</a>
-          <a class="hover:text-primary transition-all" href="work.html">Work</a>
-        </div>
-      </div>
-      <div class="space-y-4">
-        <p class="font-label text-xs font-bold tracking-[0.3em] uppercase text-primary">Connect</p>
-        <div class="flex flex-col gap-2 font-label text-xs tracking-widest uppercase text-on-surface-variant">
-          <a class="hover:text-primary transition-all" href="mailto:linhphuongng.work@gmail.com">Email</a>
-          <a class="hover:text-primary transition-all" href="https://linkedin.com/in/phuong-linh-nguyen-">LinkedIn</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</footer>
+</main>
+<footer class="site-foot">
+      <a href="mailto:linhphuongng.work@gmail.com">linhphuongng.work@gmail.com</a>
+      <a href="https://linkedin.com/in/phuong-linh-nguyen-">LinkedIn ↗</a>
+    </footer>
 
 <script>
   // Dot grids for dataviz
@@ -1280,25 +1129,6 @@
   }, { threshold: 0.08 });
   document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
-  // Stat counter animation
-  const counterObserver = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) {
-        const el = e.target;
-        const target = parseInt(el.dataset.target);
-        let start = 0;
-        const step = Math.ceil(target / (1200 / 16));
-        const timer = setInterval(() => {
-          start = Math.min(start + step, target);
-          el.textContent = start;
-          if (start >= target) clearInterval(timer);
-        }, 16);
-        counterObserver.unobserve(el);
-      }
-    });
-  }, { threshold: 0.5 });
-  document.querySelectorAll(".stat-num[data-target]").forEach(el => counterObserver.observe(el));
-
   // Misallocation toggle
   let showingAfter = false;
   function toggleFlow() {
@@ -1310,14 +1140,14 @@
       before.style.display = "none";
       after.style.display = "block";
       btn.textContent = "Show greedy placement ↻";
-      btn.style.background = "#eaeade";
-      btn.style.color = "#1d4626";
+      btn.style.background = "#e0ebcf";
+      btn.style.color = "#203b2a";
       btn.style.borderColor = "rgba(189,189,178,0.4)";
     } else {
       before.style.display = "block";
       after.style.display = "none";
       btn.textContent = "Show corrected flow ↻";
-      btn.style.background = "#1d4626";
+      btn.style.background = "#203b2a";
       btn.style.color = "#a4d2a6";
       btn.style.borderColor = "rgba(164,210,166,0.3)";
     }
@@ -1342,11 +1172,6 @@
       bubble.classList.add("show");
     }
   }
-
-  // Dismiss node hint on first hover
-  document.querySelectorAll(".resp-node").forEach(n => {
-    n.addEventListener("mouseenter", () => dismissHint("node-hint"), { once: true });
-  });
 
   // Close bubbles on outside click
   document.addEventListener("click", (e) => {

@@ -4,73 +4,13 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>pling — a learner</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+
+
 <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-  tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        colors: {
-          "surface-container-low": "#f1f1da",
-          "secondary-fixed": "#e2e2d5",
-          "surface-bright": "#f7f7e3",
-          "secondary-fixed-dim": "#c3c3b8",
-          "on-secondary-fixed-variant": "#424240",
-          "on-secondary": "#ffffff",
-          "surface-container-highest": "#dcdcbc",
-          "on-error": "#ffffff",
-          "on-tertiary-container": "#ffb6c8",
-          "primary": "#1d4626",
-          "inverse-primary": "#a4d2a6",
-          "on-tertiary-fixed": "#370b1b",
-          "outline-variant": "#bdbdb2",
-          "on-primary": "#ffffff",
-          "inverse-surface": "#2d2d22",
-          "primary-container": "#355e3b",
-          "surface-dim": "#d5d5b8",
-          "on-secondary-fixed": "#1b1b18",
-          "error": "#ba1a1a",
-          "primary-fixed-dim": "#a4d2a6",
-          "on-tertiary-fixed-variant": "#6b3646",
-          "secondary-container": "#ddddd0",
-          "surface-container-high": "#e4e4ca",
-          "on-primary-fixed-variant": "#274f2e",
-          "outline": "#6b6b60",
-          "surface-variant": "#dcdcbc",
-          "surface-tint": "#3e6844",
-          "primary-fixed": "#bfeec1",
-          "on-primary-fixed": "#002109",
-          "on-error-container": "#93000a",
-          "tertiary-container": "#7c4454",
-          "surface": "#f7f7e3",
-          "error-container": "#ffdad6",
-          "background": "#f7f7e3",
-          "on-surface-variant": "#404040",
-          "on-surface": "#191910",
-          "tertiary-fixed-dim": "#fcb2c5",
-          "secondary": "#5a5a55",
-          "on-tertiary": "#ffffff",
-          "on-background": "#191910",
-          "inverse-on-surface": "#f0f0e0",
-          "tertiary-fixed": "#ffd9e1",
-          "on-primary-container": "#a8d6a9",
-          "surface-container-lowest": "#ffffff",
-          "on-secondary-container": "#5d5d58",
-          "tertiary": "#612d3d",
-          "surface-container": "#eaeade"
-        },
-        fontFamily: {
-          "headline": ["Libre Caslon Text"],
-          "body": ["Montserrat"],
-          "label": ["Nunito Sans"]
-        },
-        borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
-      },
-    },
-  }
-</script>
+
+<link rel="icon" href="images/sprout.svg">
+<link rel="stylesheet" href="reading-utilities.css">
+<link rel="stylesheet" href="site.css">
 <style>
   .material-symbols-outlined {
     font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
@@ -117,7 +57,7 @@
   /* Green underline accent */
   .accent-underline {
     text-decoration: underline;
-    text-decoration-color: #1d4626;
+    text-decoration-color: #203b2a;
     text-decoration-thickness: 2px;
     text-underline-offset: 5px;
   }
@@ -131,7 +71,7 @@
     border-left: 2px solid #bdbdb2;
     transition: border-color 0.25s;
   }
-  .milestone-item:hover { border-color: #1d4626; }
+  .milestone-item:hover { border-color: #203b2a; }
 
   /* Tag pill */
   .tag-pill {
@@ -140,9 +80,9 @@
     border-radius: 999px;
     font-size: 11px;
     letter-spacing: 0.035em;
-    font-family: 'Nunito Sans', sans-serif;
+    font-family: Nunito, sans-serif;
     font-weight: 600;
-    background: #eaeade;
+    background: #e0ebcf;
     color: #404040;
     border: 1px solid rgba(189,189,178,0.35);
   }
@@ -156,27 +96,37 @@
     transform: translateY(-2px);
   }
 </style>
+<link rel="stylesheet" href="reading.css">
 </head>
-<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<body class="reading bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
 
 <!-- ── Navigation ── -->
-<nav id="main-nav" class="fixed top-0 w-full z-50 transition-all duration-500 border-b border-transparent">
-  <div class="flex justify-between items-center px-8 py-6 max-w-screen-2xl mx-auto">
-    <a class="font-headline text-2xl font-bold tracking-tighter text-on-surface" href="index.html">pling's portfolio</a>
-    <div class="hidden md:flex items-center gap-10 font-headline text-base tracking-tight">
-      <a class="text-on-surface/50 hover:text-on-surface transition-colors" href="index.html#about">About</a>
-      <a class="text-on-surface/50 hover:text-on-surface transition-colors" href="work.html">A Builder</a>
-      <a class="text-on-surface/50 hover:text-on-surface transition-colors" href="voice.html">A Storyteller</a>
-      <a class="text-on-surface border-b border-primary pb-0.5" href="learn.html">A Learner</a>
-    </div>
-    <a href="https://drive.google.com/file/d/1wdowQpkSkjEyhA5aJ0UiqxoJsRbc7VKS/view?usp=sharing" target="_blank" class="bg-primary text-on-primary px-8 py-2.5 rounded-full font-label text-sm font-semibold tracking-widest uppercase hover:scale-[1.02] active:scale-95 transition-all duration-300">Resume</a>
-  </div>
-</nav>
+<header class="site-head">
+      <a class="logo" href="./" aria-label="pling home"
+        ><svg viewBox="0 0 18 17" aria-hidden="true">
+          <path fill="#385e3e" d="M0 3h7v2h2v2h1V3h2V1h6v6h-2v2h-5v2H9v5H7v-6H3V8H1V6H0z" />
+          <path fill="#9bc65d" d="M2 5h4v1h1v2H4V7H2zm10-1h2V3h2v3h-2v1h-2z" /></svg
+        >pling</a
+      >
+      <nav aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="./#projects">Projects</a>
+        <a href="work.html">All work</a>
+        <a href="./#about">About</a>
+        <a href="voice.html">Stories</a>
+        <a aria-current="page" href="learn.html">Learning</a>
+        <a
+          class="resume"
+          href="https://drive.google.com/file/d/1wdowQpkSkjEyhA5aJ0UiqxoJsRbc7VKS/view?usp=sharing"
+          >Résumé <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
 
 <main>
 
 <!-- ── Section 1: Page Header ── -->
-<section class="pt-44 pb-20 px-8 text-center">
+<section class="pt-14 pb-20 px-8 text-center">
   <div class="max-w-3xl mx-auto space-y-6">
     <h1 class="hero-line font-headline text-5xl md:text-[3.5rem] text-on-surface tracking-tight leading-[1.2] [text-wrap:balance]">
       Finding beauty in <span class="italic font-normal text-primary-container">technology</span> through its <span class="italic font-normal text-primary-container">human</span> side.
@@ -202,7 +152,7 @@
         <div class="rounded-2xl bg-surface-container-low border-l-[4px] border-primary p-8 space-y-6">
           <div>
             <p class="font-headline text-lg font-bold text-on-surface leading-snug">Ha Long High School<br/>for Gifted Students</p>
-            <p class="font-label text-xs text-on-surface-variant/55 mt-1.5 tracking-wide">English Honor · Quang Ninh, Vietnam</p>
+            <p class="font-label text-xs text-on-surface-variant/55 mt-1.5 tracking-wide">English Honor · Quang Ninh, Viet Nam</p>
             <p class="font-label text-xs text-on-surface-variant/55 tracking-wide">2022 – 2025</p>
           </div>
           <div class="h-px bg-outline-variant/30"></div>
@@ -450,7 +400,12 @@
 </section>
 
 
+<a class="reading-back" href="work.html">← Projects &amp; community work</a>
 </main>
+<footer class="site-foot">
+      <a href="mailto:linhphuongng.work@gmail.com">linhphuongng.work@gmail.com</a>
+      <a href="https://linkedin.com/in/phuong-linh-nguyen-">LinkedIn ↗</a>
+    </footer>
 
 <script>
   // Scroll reveal
@@ -464,15 +419,7 @@
   }, { threshold: 0.08 });
   document.querySelectorAll('[data-reveal]').forEach(el => observer.observe(el));
 
-  // Nav background on scroll
-  const nav = document.getElementById('main-nav');
-  window.addEventListener('scroll', () => {
-    if (window.scrollY > 40) {
-      nav.classList.add('glass-nav', 'bg-surface/85', 'border-outline-variant/20');
-    } else {
-      nav.classList.remove('glass-nav', 'bg-surface/85', 'border-outline-variant/20');
-    }
-  }, { passive: true });
+
 </script>
 </body>
 </html>

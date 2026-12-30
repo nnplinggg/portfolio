@@ -25,10 +25,18 @@ async function verify() {
       for (const path of ["work.html", ""]) {
         await page.goto(base + path);
         await page.evaluate(() => document.fonts.ready);
+        await page.evaluate(() =>
+          Promise.all(
+            [...document.querySelectorAll("img[src]")].map((img) => {
+              img.loading = "eager";
+              return img.decode();
+            }),
+          ),
+        );
         await fit();
         assert(
           await page.evaluate(() =>
-            Array.from(document.images).every(
+            Array.from(document.querySelectorAll("img[src]")).every(
               (i) => i.naturalWidth && i.width && i.hasAttribute("height") && i.hasAttribute("width"),
             ),
           ),

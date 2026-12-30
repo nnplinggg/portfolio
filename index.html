@@ -9,10 +9,11 @@
       content="Linh Nguyen’s product work, from personalizing spoken English activities at Pika to prioritizing assessment reviews at Minerva."
     />
     <link rel="icon" href="images/sprout.svg" />
+    <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="portfolio.css" />
   </head>
   <body>
-    <header>
+    <header class="site-head">
       <a class="logo" href="./" aria-label="pling home"
         ><svg viewBox="0 0 18 17" aria-hidden="true">
           <path fill="#385e3e" d="M0 3h7v2h2v2h1V3h2V1h6v6h-2v2h-5v2H9v5H7v-6H3V8H1V6H0z" />
@@ -22,7 +23,10 @@
       <nav aria-label="Main">
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
+        <a href="work.html">All work</a>
         <a href="#about">About</a>
+        <a href="voice.html">Stories</a>
+        <a href="learn.html">Learning</a>
         <a
           class="resume"
           href="https://drive.google.com/file/d/1wdowQpkSkjEyhA5aJ0UiqxoJsRbc7VKS/view?usp=sharing"
@@ -158,6 +162,7 @@
         </h2>
         <div class="projects">
           <article>
+            <img class="cover" src="images/shop.svg" alt="" width="440" height="174" />
             <h3><small>Xplorators 2026</small>Explainable credit scoring for small businesses</h3>
             <p>
               I led technical strategy for a credit score that lenders could explain to small businesses
@@ -173,6 +178,7 @@
             </details>
           </article>
           <article>
+            <img class="cover" src="images/event.svg" alt="" width="440" height="174" />
             <h3><small>Science&amp;</small>Understanding event reach and participant feedback</h3>
             <p>
               I built an impact dashboard that brought attendance and feedback together across events.
@@ -189,9 +195,9 @@
           <article>
             <h3><small>Viet Nam Datathon · Top 5%</small>Forecasting revenue and cost of goods sold</h3>
             <p>
-              I found that Streetwear margins turned negative when discounts exceeded 20%. Our team combined
-              LightGBM, CatBoost and ridge regression to forecast daily revenue and cost of goods sold
-              from January 1, 2023 through July&nbsp;1, 2024.
+              I found that Streetwear margins turned negative when discounts exceeded 20%. Our team
+              combined LightGBM, CatBoost and ridge regression to forecast daily revenue and cost of
+              goods sold from January 1, 2023 through July&nbsp;1, 2024.
             </p>
             <figure>
               <svg
@@ -278,11 +284,12 @@
             at Minerva University. Outside of class, I take photographs and tell stories about the
             communities I’m part of.
           </p>
-          <a href="voice.html">Photography &amp; stories →</a>
+          <a href="voice.html">Photography &amp; stories →</a> ·
+          <a href="learn.html">Learning journal →</a>
         </div>
       </section>
     </main>
-    <footer>
+    <footer class="site-foot">
       <a href="mailto:linhphuongng.work@gmail.com">linhphuongng.work@gmail.com</a>
       <a href="https://linkedin.com/in/phuong-linh-nguyen-">LinkedIn ↗</a>
     </footer>

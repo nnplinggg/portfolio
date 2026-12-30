@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 87" shape-rendering="crispEdges">
+ <path fill="#dfebd0" d="M0 0h220v87H0z"/>
+ <path fill="#bdd6ac" d="M14 70h192v2H14zm17 5h42v2H31zm105 0h37v2h-37z"/>
+ <g stroke="#32483a" stroke-width="2">
+ <path fill="#fffbea" d="M49 15h65v47H49z"/>
+ <path fill="#548358" d="M46 12h71v6H46z"/>
+ <path fill="#ffcc79" d="M74 23h6v11L68 50h19L76 34"/>
+ <path fill="#95c4b9" d="M90 23h7v14l8 13H83l9-13"/>
+ <path d="M68 44h18m1-2h12"/>
+ <path fill="#fffbea" d="M127 13h34v20h-20l-7 7v-7h-7z"/>
+ <path fill="#ffcf86" d="M169 24h17v12h-4v5l-5-5h-8z"/>
+ </g>
+ <path fill="#47754a" d="M134 21h4v4h-4zm8 0h4v4h-4zm8 0h4v4h-4z"/>
+ <defs><g id="person" stroke="#344839" stroke-width="2">
+ <path d="M0 29V17h3v-3h15v3h3v12z"/>
+ <path fill="#eaa872" d="M4 4h13v10H4z"/><path fill="#594631" d="M3 10V3h3V0h9v3h3v4H9v3z"/>
+ </g></defs>
+ <use href="#person" x="42" y="41" fill="#ce7944"/><use href="#person" x="68" y="45" fill="#81b3aa"/>
+ <use href="#person" x="94" y="41" fill="#f5bf59"/><use href="#person" x="120" y="45" fill="#69986a"/>
+ <use href="#person" x="146" y="41" fill="#cf8054"/>
+ <path fill="#e4a444" d="M28 24h2v4h4v2h-4v4h-2v-4h-4v-2h4zm158 25h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/>
+</svg>

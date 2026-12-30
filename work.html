@@ -3,13 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Work archive · Linh Nguyen</title>
+    <title>Projects &amp; community work · Linh Nguyen</title>
     <meta name="description" content="An archive of Linh Nguyen’s product and community projects." />
     <link rel="icon" href="images/sprout.svg" />
+    <link rel="stylesheet" href="site.css" />
     <link rel="stylesheet" href="portfolio.css" />
   </head>
   <body>
-    <header>
+    <header class="site-head">
       <a class="logo" href="./" aria-label="pling home"
         ><svg viewBox="0 0 18 17" aria-hidden="true">
           <path fill="#385e3e" d="M0 3h7v2h2v2h1V3h2V1h6v6h-2v2h-5v2H9v5H7v-6H3V8H1V6H0z" />
@@ -19,7 +20,10 @@
       <nav aria-label="Main">
         <a href="./#experience">Experience</a>
         <a href="./#projects">Projects</a>
+        <a aria-current="page" href="work.html">All work</a>
         <a href="./#about">About</a>
+        <a href="voice.html">Stories</a>
+        <a href="learn.html">Learning</a>
         <a
           class="resume"
           href="https://drive.google.com/file/d/1wdowQpkSkjEyhA5aJ0UiqxoJsRbc7VKS/view?usp=sharing"
@@ -28,124 +32,991 @@
       </nav>
     </header>
     <main class="work">
-      <h1>Work archive</h1>
+      <h1>Projects &amp; community work</h1>
+      <div class="jump">
+        <a href="#product">Products ↓</a><a href="#community">Community ↓</a
+        ><a href="./#projects">Featured projects ↗</a>
+      </div>
       <section id="product">
         <h2>Products</h2>
-        <article>
-          <h3><a href="teachmap.html">TeachMap →</a></h3>
-          <div>
-            I designed workflows for district officers to allocate teachers, handle midyear shortages and
-            check whether assignments were fair.
-          </div>
-        </article>
-        <article>
-          <h3><a href="https://github.com/nnplinggg/tasco-map-food-intelligence">Tasco Maps →</a></h3>
-          <div>Food intelligence and local discovery.</div>
-        </article>
-        <article>
-          <h3><a href="xanhinsights.html">XanhInsights →</a></h3>
-          <div>
-            I designed a dashboard for urban planners to compare vegetation, surface temperature and air
-            quality using NASA data.
-          </div>
-        </article>
-        <article>
-          <h3>Creativity Explored</h3>
-          <div>
-            I led five researchers studying why families dropped out before their first visit. We
-            designed a school referral workflow for young artists with disabilities.
-          </div>
-        </article>
-        <article>
-          <h3>
-            <a href="images/projects/bossense/img4.png" title="Open the Bossense feature map"
-              >Bossense →</a
+        <div class="shelf">
+          <details class="project-card" id="teachmap">
+            <summary>
+              <span class="album"
+                ><span class="front"
+                  ><img
+                    src="images/previews/teachmap-2.webp"
+                    alt="Annual planning, emergency allocation and equity audit"
+                    width="720"
+                    height="407"
+                    loading="lazy" /></span
+                ><span class="reverse" aria-hidden="true"
+                  ><img
+                    src="images/previews/teachmap-3.webp"
+                    alt="District data upload form"
+                    width="720"
+                    height="407"
+                    loading="lazy" /></span
+              ></span>
+              <span class="card-label">Berkeley SodaHack · March 2026</span>
+              <strong>TeachMap</strong>
+              <span class="subtitle">Teacher Allocation Optimizer</span>
+              <span class="flip"
+                ><span>View project</span><span>Close details</span>
+                <span aria-hidden="true">↻</span></span
+              >
+            </summary>
+            <div class="story">
+              <a href="teachmap.html">Read the TeachMap case study →</a>
+              <p>
+                District officers needed a way to distribute teachers fairly across mountainous
+                provinces. I worked with backend developers on a web tool that uses a min-cost max-flow
+                algorithm with fairness constraints.
+              </p>
+              <ul>
+                <li>
+                  Led problem and gap analysis, scoped to itinerant teacher pool (5–15% of provincial
+                  workforce)
+                </li>
+                <li>
+                  Prioritized and designed 3 use cases for district education officers: annual
+                  allocation, mid-year emergency reallocation, equity audit/reporting
+                </li>
+                <li>
+                  Architected CSV data schemas; generated synthetic datasets for Ha Giang and Lai Chau
+                  via Python
+                </li>
+                <li>
+                  Authored evidence-based problem document for government, NGO, and hackathon audiences
+                  (MOET, UNICEF Viet Nam, World Bank)
+                </li>
+              </ul>
+              <div class="gallery">
+                <a href="images/projects/teachmap/img1.png"
+                  ><img
+                    src="images/previews/teachmap-0.webp"
+                    alt="Teacher allocation tool landing page"
+                    width="720"
+                    height="381"
+                    loading="lazy" /></a
+                ><a href="images/projects/teachmap/img2.png"
+                  ><img
+                    src="images/previews/teachmap-1.webp"
+                    alt="Reasons to move beyond spreadsheets"
+                    width="720"
+                    height="407"
+                    loading="lazy" /></a
+                ><a href="images/projects/teachmap/img3.png"
+                  ><img
+                    src="images/previews/teachmap-2.webp"
+                    alt="Annual planning, emergency allocation and equity audit"
+                    width="720"
+                    height="407"
+                    loading="lazy" /></a
+                ><a href="images/projects/teachmap/img4.png"
+                  ><img
+                    src="images/previews/teachmap-3.webp"
+                    alt="District data upload form"
+                    width="720"
+                    height="407"
+                    loading="lazy"
+                /></a>
+              </div>
+            </div>
+          </details>
+          <details class="project-card" id="xanhinsights">
+            <summary>
+              <span class="album"
+                ><span class="front"
+                  ><img
+                    src="images/previews/xanhinsights-1.webp"
+                    alt="Green city planning workspace"
+                    width="684"
+                    height="520"
+                    loading="lazy" /></span
+                ><span class="reverse" aria-hidden="true"
+                  ><img
+                    src="images/previews/xanhinsights-2.webp"
+                    alt="Map with historical trend panel"
+                    width="720"
+                    height="510"
+                    loading="lazy" /></span
+              ></span>
+              <span class="card-label">NASA Space Apps Challenge · Oct 2025</span>
+              <strong>XanhInsights</strong>
+              <span class="subtitle">Urban Planner Dashboard</span>
+              <span class="flip"
+                ><span>View project</span><span>Close details</span>
+                <span aria-hidden="true">↻</span></span
+              >
+            </summary>
+            <div class="story">
+              <a href="xanhinsights.html">Read the XanhInsights case study →</a>
+              <p>
+                Existing climate tools were built for scientists, not decision-makers. XanhInsights
+                translates NASA satellite data into an actionable dashboard for urban planners making
+                green infrastructure investments.
+              </p>
+              <ul>
+                <li>
+                  Defined problem, product strategy, feature system and led team of 5 to develop a
+                  functional system and prototype
+                </li>
+                <li>Collaborated with backend developers (C++, Python, JavaScript)</li>
+                <li>
+                  Integrated NASA datasets: NDVI (vegetation health), LST (land surface temperature), AOD
+                  (air quality)
+                </li>
+                <li>Led UX/UI in Figma, centering planner workflows not scientist workflows</li>
+                <li>Owned the storytelling, user flow and strategy recommendation layer</li>
+              </ul>
+              <div class="gallery">
+                <a href="images/projects/xanhinsights/img1.png"
+                  ><img
+                    src="images/previews/xanhinsights-0.webp"
+                    alt="Map and dashboard overview"
+                    width="720"
+                    height="448"
+                    loading="lazy" /></a
+                ><a href="images/projects/xanhinsights/img2.png"
+                  ><img
+                    src="images/previews/xanhinsights-1.webp"
+                    alt="Green city planning workspace"
+                    width="684"
+                    height="520"
+                    loading="lazy" /></a
+                ><a href="images/projects/xanhinsights/img3.png"
+                  ><img
+                    src="images/previews/xanhinsights-2.webp"
+                    alt="Map with historical trend panel"
+                    width="720"
+                    height="510"
+                    loading="lazy" /></a
+                ><a href="images/projects/xanhinsights/img4.png"
+                  ><img
+                    src="images/previews/xanhinsights-3.webp"
+                    alt="Neighborhood heat hotspots"
+                    width="720"
+                    height="513"
+                    loading="lazy"
+                /></a>
+              </div>
+            </div>
+          </details>
+          <details class="project-card" id="creativity-explored">
+            <summary>
+              <span class="album"
+                ><span class="front"
+                  ><img
+                    src="images/previews/creativity-explored-2.webp"
+                    alt="Referral kit and film proposal"
+                    width="720"
+                    height="406"
+                    loading="lazy" /></span
+                ><span class="reverse" aria-hidden="true"
+                  ><img
+                    src="images/previews/creativity-explored-3.webp"
+                    alt="Illustrated invitation to teen artists"
+                    width="720"
+                    height="401"
+                    loading="lazy" /></span
+              ></span>
+              <span class="card-label">Internship · Project management</span>
+              <strong>Creativity Explored</strong>
+              <span class="subtitle">Referral Product for Disability-Affirming Youth Art Program</span>
+              <span class="flip"
+                ><span>View project</span><span>Close details</span>
+                <span aria-hidden="true">↻</span></span
+              >
+            </summary>
+            <div class="story">
+              <p>
+                A San Francisco nonprofit serving neurodivergent teen artists was losing families before
+                they arrived. I led the research to find out why — and built a product to fix the gap.
+              </p>
+              <ul>
+                <li>
+                  Led team of 5 student researchers to conduct user research, identifying awareness and
+                  attendance drop-offs
+                </li>
+                <li>
+                  Ran stakeholder journey mapping across 3 groups: families, educators, neurodivergent
+                  teen students
+                </li>
+                <li>
+                  Identified friction per group: messaging gaps (families), referral gaps (educators),
+                  access gaps (students)
+                </li>
+                <li>Synthesized findings into unified friction map</li>
+                <li>
+                  Co-developed a referral product as a distribution channel for schools and parents
+                </li>
+              </ul>
+              <div class="gallery">
+                <a href="images/projects/creativity-explored/img1.png"
+                  ><img
+                    src="images/previews/creativity-explored-0.webp"
+                    alt="Youth program research question"
+                    width="720"
+                    height="410"
+                    loading="lazy" /></a
+                ><a href="images/projects/creativity-explored/img2.png"
+                  ><img
+                    src="images/previews/creativity-explored-1.webp"
+                    alt="Watercolor referral kit sketches"
+                    width="720"
+                    height="408"
+                    loading="lazy" /></a
+                ><a href="images/projects/creativity-explored/img3.png"
+                  ><img
+                    src="images/previews/creativity-explored-2.webp"
+                    alt="Referral kit and film proposal"
+                    width="720"
+                    height="406"
+                    loading="lazy" /></a
+                ><a href="images/projects/creativity-explored/img4.png"
+                  ><img
+                    src="images/previews/creativity-explored-3.webp"
+                    alt="Illustrated invitation to teen artists"
+                    width="720"
+                    height="401"
+                    loading="lazy"
+                /></a>
+              </div>
+            </div>
+          </details>
+          <details class="project-card" id="bossense">
+            <summary>
+              <span class="album"
+                ><span class="front"
+                  ><img
+                    src="images/previews/bossense-3.webp"
+                    alt="Feature map for extracting and confirming tasks"
+                    width="720"
+                    height="376"
+                    loading="lazy" /></span
+                ><span class="reverse" aria-hidden="true"
+                  ><img
+                    src="images/previews/bossense-0.webp"
+                    alt="Problems with unclear requests"
+                    width="720"
+                    height="386"
+                    loading="lazy" /></span
+              ></span>
+              <span class="card-label">Product · PM Course Final Dec 2025</span>
+              <strong>Bossense</strong>
+              <span class="subtitle">AI Workplace Communication Assistant</span>
+              <span class="flip"
+                ><span>View project</span><span>Close details</span>
+                <span aria-hidden="true">↻</span></span
+              >
+            </summary>
+            <div class="story">
+              <a href="images/projects/bossense/img4.png">Open the feature map ↗</a>
+              <p>
+                Managers communicate ambiguously, and freshers absorb the cost. Bossense parses manager
+                messages to extract tasks, deadlines, and urgency — then generates context-aware reply
+                suggestions.
+              </p>
+              <ul>
+                <li>Conducted 5+ user interviews, synthesized job steps and user journey maps</li>
+                <li>Produced problem statements from pattern analysis</li>
+                <li>Scoped MVP prioritization by frequency and pain severity</li>
+                <li>
+                  Designed full AI prompt flow: intent detection, response generation, fallback handling
+                </li>
+                <li>Produced complete docs: ORD, activity diagram, Figma wireframe</li>
+              </ul>
+              <div class="gallery">
+                <a href="images/projects/bossense/img1.png"
+                  ><img
+                    src="images/previews/bossense-0.webp"
+                    alt="Problems with unclear requests"
+                    width="720"
+                    height="386"
+                    loading="lazy" /></a
+                ><a href="images/projects/bossense/img2.png"
+                  ><img
+                    src="images/previews/bossense-1.webp"
+                    alt="Wireframes for the assistant"
+                    width="720"
+                    height="337"
+                    loading="lazy" /></a
+                ><a href="images/projects/bossense/img3.png"
+                  ><img
+                    src="images/previews/bossense-2.webp"
+                    alt="User and prompt flows"
+                    width="720"
+                    height="337"
+                    loading="lazy" /></a
+                ><a href="images/projects/bossense/img4.png"
+                  ><img
+                    src="images/previews/bossense-3.webp"
+                    alt="Feature map for extracting and confirming tasks"
+                    width="720"
+                    height="376"
+                    loading="lazy"
+                /></a>
+              </div>
+            </div>
+          </details>
+          <details class="project-card" id="navigo">
+            <summary>
+              <span class="album"
+                ><span class="front"
+                  ><img
+                    src="images/previews/navigo-0.webp"
+                    alt="Career guidance platform"
+                    width="720"
+                    height="398"
+                    loading="lazy" /></span
+                ><span class="reverse" aria-hidden="true"
+                  ><img
+                    src="images/previews/navigo-1.webp"
+                    alt="Virtual internship journey"
+                    width="720"
+                    height="402"
+                    loading="lazy" /></span
+              ></span>
+              <span class="card-label"
+                >Start-up Competition · 1st Prize, Quang Ninh Province · Dec 2024</span
+              >
+              <strong>Navigo</strong>
+              <span class="subtitle">AI Career Orientation Platform</span>
+              <span class="flip"
+                ><span>View project</span><span>Close details</span>
+                <span aria-hidden="true">↻</span></span
+              >
+            </summary>
+            <div class="story">
+              <a
+                href="https://drive.google.com/file/d/19CutD4L5a39g-ZulpeLdWLrLZZ9fbvrI/view?usp=sharing"
+                >View the project deck ↗</a
+              >
+              <p>
+                Vietnamese high schoolers navigate major career decisions with almost no structured
+                guidance. Navigo personalizes career pathways by interests, skills, and live labor market
+                demand.
+              </p>
+              <ul>
+                <li>
+                  Market research + 10+ student interviews → mapped failure points in existing guidance
+                  systems
+                </li>
+                <li>
+                  Designed platform architecture: AI assessments + recommendation logic + experiential
+                  learning pathways
+                </li>
+                <li>Produced full PRD and pitch deck</li>
+                <li>Led product strategy and storytelling → First Prize</li>
+              </ul>
+              <div class="gallery">
+                <a href="images/projects/navigo/img1.png"
+                  ><img
+                    src="images/previews/navigo-0.webp"
+                    alt="Career guidance platform"
+                    width="720"
+                    height="398"
+                    loading="lazy" /></a
+                ><a href="images/projects/navigo/img2.png"
+                  ><img
+                    src="images/previews/navigo-1.webp"
+                    alt="Virtual internship journey"
+                    width="720"
+                    height="402"
+                    loading="lazy" /></a
+                ><a href="images/projects/navigo/img3.jpg"
+                  ><img
+                    src="images/previews/navigo-2.webp"
+                    alt="Linh presenting Navigo"
+                    width="720"
+                    height="479"
+                    loading="lazy" /></a
+                ><a href="images/projects/navigo/img4.jpg"
+                  ><img
+                    src="images/previews/navigo-3.webp"
+                    alt="Team on the awards stage"
+                    width="720"
+                    height="479"
+                    loading="lazy"
+                /></a>
+              </div>
+            </div>
+          </details>
+          <details class="project-card" id="peppersmart">
+            <summary>
+              <span class="album"
+                ><span class="front"
+                  ><img
+                    src="images/previews/peppersmart-0.webp"
+                    alt="Pepper farm and product cover"
+                    width="720"
+                    height="404"
+                    loading="lazy" /></span
+                ><span class="reverse" aria-hidden="true"
+                  ><img
+                    src="images/previews/peppersmart-1.webp"
+                    alt="Farmer interviews and disease risks"
+                    width="720"
+                    height="408"
+                    loading="lazy" /></span
+              ></span>
+              <span class="card-label"
+                >Start-up Competition · Top 20, Bach Khoa Innovation · March 2025</span
+              >
+              <strong>PepperSmart</strong>
+              <span class="subtitle">Smart Crop Monitoring System</span>
+              <span class="flip"
+                ><span>View project</span><span>Close details</span>
+                <span aria-hidden="true">↻</span></span
+              >
+            </summary>
+            <div class="story">
+              <a
+                href="https://drive.google.com/file/d/1jeF1LXSz4Z1xuQ7B5CnQzBtG359j3M9I/view?usp=sharing"
+                >View the project deck ↗</a
+              >
+              <p>
+                Smallholder pepper farmers have no early warning for crop disease. PepperSmart monitors
+                soil moisture, temperature, and humidity in real time to enable early detection.
+              </p>
+              <ul>
+                <li>Field research with farmers → problem framing and system requirements</li>
+                <li>Translated agricultural pain points into feasible IoT architecture</li>
+                <li>Coordinated hardware and software development tracks</li>
+                <li>Authored technical roadmap</li>
+              </ul>
+              <div class="gallery">
+                <a href="images/projects/peppersmart/img1.png"
+                  ><img
+                    src="images/previews/peppersmart-0.webp"
+                    alt="Pepper farm and product cover"
+                    width="720"
+                    height="404"
+                    loading="lazy" /></a
+                ><a href="images/projects/peppersmart/img2.png"
+                  ><img
+                    src="images/previews/peppersmart-1.webp"
+                    alt="Farmer interviews and disease risks"
+                    width="720"
+                    height="408"
+                    loading="lazy" /></a
+                ><a href="images/projects/peppersmart/img3.png"
+                  ><img
+                    src="images/previews/peppersmart-2.webp"
+                    alt="Sensor design for a pepper plant"
+                    width="720"
+                    height="408"
+                    loading="lazy" /></a
+                ><a href="images/projects/peppersmart/img4.png"
+                  ><img
+                    src="images/previews/peppersmart-3.webp"
+                    alt="Steps for monitoring crops"
+                    width="720"
+                    height="408"
+                    loading="lazy"
+                /></a>
+              </div>
+            </div>
+          </details>
+        </div>
+        <div class="notes">
+          <details>
+            <summary>Tasco Maps · Finding food along a route</summary>
+            <p>
+              Our hackathon project explored how to turn menu photos and restaurant reviews into
+              searchable information for people choosing a stop along their route.
+            </p>
+            <a href="https://github.com/nnplinggg/tasco-map-food-intelligence"
+              >View the project on GitHub ↗</a
             >
-          </h3>
-          <div>
-            I interviewed early-career employees and designed a prompt flow to turn ambiguous messages
-            from managers into actionable tasks.
-          </div>
-        </article>
-        <article>
-          <h3>
-            <a href="https://drive.google.com/file/d/19CutD4L5a39g-ZulpeLdWLrLZZ9fbvrI/view?usp=sharing"
-              >Navigo →</a
-            >
-          </h3>
-          <div>
-            I interviewed students about gaps in career guidance and designed a platform that connects
-            their interests and skills to possible careers.
-          </div>
-        </article>
-        <article>
-          <h3>
-            <a href="https://drive.google.com/file/d/1jeF1LXSz4Z1xuQ7B5CnQzBtG359j3M9I/view?usp=sharing"
-              >PepperSmart →</a
-            >
-          </h3>
-          <div>
-            I worked with pepper farmers to define what to monitor and coordinated development of soil
-            moisture, temperature and humidity sensors.
-          </div>
-        </article>
-        <article>
-          <h3>Scafold</h3>
-          <div>
-            I researched how an AI assistant could help early-stage founders organize information and
-            plan outreach.
-          </div>
-        </article>
+          </details>
+          <details>
+            <summary>Scafold · Support for early-stage founders</summary>
+            <p>
+              I researched how founders without institutional support organize information, make
+              decisions and plan outreach. I used that research to shape features for an AI assistant.
+            </p>
+            <p>
+              I also led a sponsorship and partnerships task force to streamline fundraising for a
+              program supporting young founders in Asia.
+            </p>
+          </details>
+        </div>
       </section>
       <section id="community">
         <h2>Community</h2>
-        <article>
-          <h3>The Beezniz</h3>
-          <div>
-            I built a youth entrepreneurship curriculum in Quang Ninh. Our club connected students with
-            more than 40 local businesses.
-          </div>
-        </article>
-        <article>
-          <h3>BeezCamp</h3>
-          <div>
-            I raised about 25 million VND and designed six entrepreneurship workshops for a three-day
-            camp.
-          </div>
-        </article>
-        <article>
-          <h3>HS14</h3>
-          <div>
-            I ran a peer mentoring day where 20 students offered free guidance across 13 subjects.
-          </div>
-        </article>
-        <article>
-          <h3>Dreampie</h3>
-          <div>
-            I led a team of more than 30 volunteers. We raised 10 million VND for Phi Nhu Boarding School
-            in Lao Cai.
-          </div>
-        </article>
-        <article>
-          <h3>Fireflies Volunteer Group</h3>
-          <div>
-            I organized volunteer trips to remote communities. We distributed more than 900 packs of warm
-            clothing, books and supplies.
-          </div>
-        </article>
-        <article>
-          <h3>The Pizan Project</h3>
-          <div>
-            I led finance and partnerships for a gender equality initiative and organized a fundraising
-            prom that drew over 600 people.
-          </div>
-        </article>
+        <div class="shelf">
+          <details class="project-card" id="beezniz">
+            <summary>
+              <span class="album"
+                ><span class="front"
+                  ><img
+                    src="images/previews/beezniz-3.webp"
+                    alt="Student workshop group"
+                    width="720"
+                    height="480"
+                    loading="lazy" /></span
+                ><span class="reverse" aria-hidden="true"
+                  ><img
+                    src="images/previews/beezniz-4.webp"
+                    alt="Club activities and visits"
+                    width="720"
+                    height="498"
+                    loading="lazy" /></span
+              ></span>
+              <span class="card-label">Founded · Aug 2023 – Aug 2025</span>
+              <strong>The Beezniz</strong>
+              <span class="subtitle"
+                >Career Orientation and Youth Entrepreneurship Club of Quang Ninh Province</span
+              >
+              <span class="flip"
+                ><span>View project</span><span>Close details</span>
+                <span aria-hidden="true">↻</span></span
+              >
+            </summary>
+            <div class="story">
+              <p>
+                Growing up in Quang Ninh, I wanted students to meet local entrepreneurs and explore
+                careers close to home. I reached out to business owners, government officials and
+                classmates to start a club.
+              </p>
+              <ul>
+                <li>
+                  Reached out to government officials, Youth Union administrators, and business leaders
+                  until they agreed to support a student-led initiative
+                </li>
+                <li>
+                  Earned official recognition from Viet Nam Youth Federation as the first and only
+                  student entrepreneurship club in the province
+                </li>
+                <li>Secured mentorship from Ha Long City Investment and Startup Club</li>
+                <li>Grew to 50+ active members/year, 5,000+ Facebook followers</li>
+                <li>Designed curriculum from scratch, ran pilot workshops, iterated on format</li>
+                <li>Connected students with 40+ local businesses</li>
+                <li>Transitioned to advisor after presidency term to ensure continuity</li>
+              </ul>
+              <div class="gallery">
+                <a href="images/projects/beezniz/portrait.jpg"
+                  ><img
+                    src="images/previews/beezniz-0.webp"
+                    alt="Planning notes"
+                    width="394"
+                    height="520"
+                    loading="lazy" /></a
+                ><a href="images/projects/beezniz/img1.jpg"
+                  ><img
+                    src="images/previews/beezniz-1.webp"
+                    alt="Club recognition ceremony"
+                    width="720"
+                    height="480"
+                    loading="lazy" /></a
+                ><a href="images/projects/beezniz/img2.jpg"
+                  ><img
+                    src="images/previews/beezniz-2.webp"
+                    alt="Partnership event"
+                    width="720"
+                    height="471"
+                    loading="lazy" /></a
+                ><a href="images/projects/beezniz/img3.jpg"
+                  ><img
+                    src="images/previews/beezniz-3.webp"
+                    alt="Student workshop group"
+                    width="720"
+                    height="480"
+                    loading="lazy" /></a
+                ><a href="images/projects/beezniz/img4.jpg"
+                  ><img
+                    src="images/previews/beezniz-4.webp"
+                    alt="Club activities and visits"
+                    width="720"
+                    height="498"
+                    loading="lazy"
+                /></a>
+              </div>
+            </div>
+          </details>
+          <details class="project-card" id="beezcamp">
+            <summary>
+              <span class="album"
+                ><span class="front"
+                  ><img
+                    src="images/previews/beezcamp-0.webp"
+                    alt="Camp participants"
+                    width="720"
+                    height="405"
+                    loading="lazy" /></span
+                ><span class="reverse" aria-hidden="true"
+                  ><img
+                    src="images/previews/beezcamp-1.webp"
+                    alt="Paper prototypes at a workshop"
+                    width="720"
+                    height="405"
+                    loading="lazy" /></span
+              ></span>
+              <span class="card-label">Initiated · June 2024 – Aug 2024</span>
+              <strong>BeezCamp</strong>
+              <span class="subtitle">Youth Entrepreneurship Summer Camp</span>
+              <span class="flip"
+                ><span>View project</span><span>Close details</span>
+                <span aria-hidden="true">↻</span></span
+              >
+            </summary>
+            <div class="story">
+              <p>
+                The province had never had a student-led academic entrepreneurship camp. I built one
+                end-to-end — from learning outcomes to fundraising to day-of execution.
+              </p>
+              <ul>
+                <li>
+                  Designed full learning experience: objectives, curriculum, case content, competition
+                  format
+                </li>
+                <li>6 intensive workshops over 3 days, 30 core participants, 50+ observers</li>
+                <li>
+                  Secured ~25M VND in funding through stakeholder negotiation, managed sponsorship and
+                  partnerships
+                </li>
+                <li>Managed all operations, logistics, vendor relationships</li>
+                <li>Connected provincial youth with universities and real businesses</li>
+              </ul>
+              <div class="gallery">
+                <a href="images/projects/beezcamp/img1.jpg"
+                  ><img
+                    src="images/previews/beezcamp-0.webp"
+                    alt="Camp participants"
+                    width="720"
+                    height="405"
+                    loading="lazy" /></a
+                ><a href="images/projects/beezcamp/img2.jpg"
+                  ><img
+                    src="images/previews/beezcamp-1.webp"
+                    alt="Paper prototypes at a workshop"
+                    width="720"
+                    height="405"
+                    loading="lazy" /></a
+                ><a href="images/projects/beezcamp/img3.jpg"
+                  ><img
+                    src="images/previews/beezcamp-2.webp"
+                    alt="Team developing a product idea"
+                    width="720"
+                    height="405"
+                    loading="lazy" /></a
+                ><a href="images/projects/beezcamp/img4.jpg"
+                  ><img
+                    src="images/previews/beezcamp-3.webp"
+                    alt="Pitch presentation"
+                    width="720"
+                    height="480"
+                    loading="lazy"
+                /></a>
+              </div>
+            </div>
+          </details>
+          <details class="project-card" id="hs14">
+            <summary>
+              <span class="album"
+                ><span class="front"
+                  ><img
+                    src="images/previews/hs14-1.webp"
+                    alt="Peer mentors at work"
+                    width="720"
+                    height="480"
+                    loading="lazy" /></span
+                ><span class="reverse" aria-hidden="true"
+                  ><img
+                    src="images/previews/hs14-2.webp"
+                    alt="Students discussing a laptop project"
+                    width="720"
+                    height="480"
+                    loading="lazy" /></span
+              ></span>
+              <span class="card-label">Co-founded · May 2023 – Aug 2025</span>
+              <strong>HS14</strong>
+              <span class="subtitle">Quang Ninh Province Students' Sharing Community</span>
+              <span class="flip"
+                ><span>View project</span><span>Close details</span>
+                <span aria-hidden="true">↻</span></span
+              >
+            </summary>
+            <div class="story">
+              <p>
+                Students in Quang Ninh had no centralized, province-specific peer knowledge network. HS14
+                filled that gap — and still does.
+              </p>
+              <ul>
+                <li>Grew Facebook community to 5,000+ members</li>
+                <li>Designed discussion hubs with local speakers: 80+ attendees, 15+ schools</li>
+                <li>
+                  Ran Exploring Day: 20 top students across 13 subjects gave free mentorship to others
+                </li>
+                <li>Created mentorship access for students in remote areas who had no other route</li>
+              </ul>
+              <div class="gallery">
+                <a href="images/projects/hs14/img1.jpg"
+                  ><img
+                    src="images/previews/hs14-0.webp"
+                    alt="Students in a mentoring session"
+                    width="720"
+                    height="480"
+                    loading="lazy" /></a
+                ><a href="images/projects/hs14/img2.jpg"
+                  ><img
+                    src="images/previews/hs14-1.webp"
+                    alt="Peer mentors at work"
+                    width="720"
+                    height="480"
+                    loading="lazy" /></a
+                ><a href="images/projects/hs14/img3.jpg"
+                  ><img
+                    src="images/previews/hs14-2.webp"
+                    alt="Students discussing a laptop project"
+                    width="720"
+                    height="480"
+                    loading="lazy" /></a
+                ><a href="images/projects/hs14/img4.jpg"
+                  ><img
+                    src="images/previews/hs14-3.webp"
+                    alt="Student mentor recruitment"
+                    width="516"
+                    height="520"
+                    loading="lazy"
+                /></a>
+              </div>
+            </div>
+          </details>
+          <details class="project-card" id="dreampie">
+            <summary>
+              <span class="album"
+                ><span class="front"
+                  ><img
+                    src="images/previews/dreampie-1.webp"
+                    alt="Volunteers at the stall"
+                    width="693"
+                    height="520"
+                    loading="lazy" /></span
+                ><span class="reverse" aria-hidden="true"
+                  ><img
+                    src="images/previews/dreampie-2.webp"
+                    alt="Student team and products"
+                    width="693"
+                    height="520"
+                    loading="lazy" /></span
+              ></span>
+              <span class="card-label">Founded · June 2023 – Nov 2023 · advisor next seasons</span>
+              <strong>Dreampie</strong>
+              <span class="subtitle">Charity Fundraising Project</span>
+              <span class="flip"
+                ><span>View project</span><span>Close details</span>
+                <span aria-hidden="true">↻</span></span
+              >
+            </summary>
+            <div class="story">
+              <p>
+                My first non-profit startup where I led end-to-end operations, then donated the proceeds
+                to construct a boarding school in remote Lao Cai.
+              </p>
+              <ul>
+                <li>
+                  Founded the first student-led fundraising project officially supported by the school's
+                  Youth Union
+                </li>
+                <li>
+                  Managed full operations: business planning, pricing, production, communications,
+                  finance
+                </li>
+                <li>
+                  Led 30+ collaborators; 600+ purchases → raised 10M VND for Phi Nhu Boarding School, Lao
+                  Cai
+                </li>
+                <li>Season 2 (without me) expanded to support children in Gaza</li>
+              </ul>
+              <div class="gallery">
+                <a href="images/projects/dreampie/img1.jpg"
+                  ><img
+                    src="images/previews/dreampie-0.webp"
+                    alt="Handmade fundraising products"
+                    width="390"
+                    height="520"
+                    loading="lazy" /></a
+                ><a href="images/projects/dreampie/img2.jpg"
+                  ><img
+                    src="images/previews/dreampie-1.webp"
+                    alt="Volunteers at the stall"
+                    width="693"
+                    height="520"
+                    loading="lazy" /></a
+                ><a href="images/projects/dreampie/img3.jpg"
+                  ><img
+                    src="images/previews/dreampie-2.webp"
+                    alt="Student team and products"
+                    width="693"
+                    height="520"
+                    loading="lazy" /></a
+                ><a href="images/projects/dreampie/img4.jpg"
+                  ><img
+                    src="images/previews/dreampie-3.webp"
+                    alt="Fundraising stall at school"
+                    width="693"
+                    height="520"
+                    loading="lazy"
+                /></a>
+              </div>
+            </div>
+          </details>
+          <details class="project-card" id="fireflies">
+            <summary>
+              <span class="album"
+                ><span class="front"
+                  ><img
+                    src="images/previews/fireflies-0.webp"
+                    alt="Children with donated supplies"
+                    width="720"
+                    height="481"
+                    loading="lazy" /></span
+                ><span class="reverse" aria-hidden="true"
+                  ><img
+                    src="images/previews/fireflies-1.webp"
+                    alt="Volunteers handing out supplies"
+                    width="720"
+                    height="478"
+                    loading="lazy" /></span
+              ></span>
+              <span class="card-label">Board Member · May 2022 – Aug 2023</span>
+              <strong>Fireflies Volunteer Group</strong>
+              <span class="subtitle">Children's Welfare &amp; Community Service</span>
+              <span class="flip"
+                ><span>View project</span><span>Close details</span>
+                <span aria-hidden="true">↻</span></span
+              >
+            </summary>
+            <div class="story">
+              <p>
+                My first structured experience organizing for children in need — reaching the most remote
+                corners of Quang Ninh.
+              </p>
+              <ul>
+                <li>Directed volunteer events for 50+ volunteers across Quang Ninh Province</li>
+                <li>Led 10+ charity trips to remote areas: Binh Lieu, Ba Che, Ha Giang, Sa Pa</li>
+                <li>
+                  Provided 900+ packs of warm clothing, books, and supplies to ethnic minority children
+                </li>
+                <li>Ran a fundraising prom attracting 600+ attendants</li>
+              </ul>
+              <div class="gallery">
+                <a href="images/projects/fireflies/img1.png"
+                  ><img
+                    src="images/previews/fireflies-0.webp"
+                    alt="Children with donated supplies"
+                    width="720"
+                    height="481"
+                    loading="lazy" /></a
+                ><a href="images/projects/fireflies/img2.png"
+                  ><img
+                    src="images/previews/fireflies-1.webp"
+                    alt="Volunteers handing out supplies"
+                    width="720"
+                    height="478"
+                    loading="lazy" /></a
+                ><a href="images/projects/fireflies/img3.png"
+                  ><img
+                    src="images/previews/fireflies-2.webp"
+                    alt="Volunteer group on stage"
+                    width="720"
+                    height="432"
+                    loading="lazy" /></a
+                ><a href="images/projects/fireflies/img4.png"
+                  ><img
+                    src="images/previews/fireflies-3.webp"
+                    alt="Children at a school event"
+                    width="720"
+                    height="510"
+                    loading="lazy"
+                /></a>
+              </div>
+            </div>
+          </details>
+          <details class="project-card" id="pizan">
+            <summary>
+              <span class="album"
+                ><span class="front"
+                  ><img
+                    src="images/previews/pizan-0.webp"
+                    alt="Participants at the community event"
+                    width="720"
+                    height="457"
+                    loading="lazy" /></span
+                ><span class="reverse" aria-hidden="true"
+                  ><img
+                    src="images/previews/pizan-1.webp"
+                    alt="Event invitation poster"
+                    width="406"
+                    height="520"
+                    loading="lazy" /></span
+              ></span>
+              <span class="card-label">Leadership Role · Apr 2023 – Aug 2023</span>
+              <strong>The Pizan Project</strong>
+              <span class="subtitle">Gender Equality Initiative</span>
+              <span class="flip"
+                ><span>View project</span><span>Close details</span>
+                <span aria-hidden="true">↻</span></span
+              >
+            </summary>
+            <div class="story">
+              <p>
+                A gender equality initiative with 10,000+ media followers. I led finance and external
+                partnerships.
+              </p>
+              <ul>
+                <li>Cultivated sponsorships and partnerships for gender equality programming</li>
+                <li>Organized "Vuc Gioi Han" flagship event</li>
+                <li>Raised 28M VND for Breast Cancer Network Viet Nam</li>
+              </ul>
+              <div class="gallery">
+                <a href="images/projects/pizan/img1.png"
+                  ><img
+                    src="images/previews/pizan-0.webp"
+                    alt="Participants at the community event"
+                    width="720"
+                    height="457"
+                    loading="lazy" /></a
+                ><a href="images/projects/pizan/img2.png"
+                  ><img
+                    src="images/previews/pizan-1.webp"
+                    alt="Event invitation poster"
+                    width="406"
+                    height="520"
+                    loading="lazy"
+                /></a>
+              </div>
+            </div>
+          </details>
+        </div>
       </section>
-      <p>
-        <a href="learn.html">Learning journal</a> · <a href="voice.html">Photography &amp; stories</a>
-      </p>
+      <a class="return" href="./#projects">← Back to featured projects</a>
     </main>
-    <footer>
+    <dialog id="viewer" aria-label="Project images">
+      <div>
+        <button type="button" id="previous">← Previous</button
+        ><span id="position" aria-live="polite"></span><button type="button" id="next">Next →</button
+        ><button type="button" id="close">Close ×</button>
+      </div>
+      <img alt="" />
+      <p></p>
+    </dialog>
+    <script src="gallery.js"></script>
+    <script>
+      function showProject() {
+        const card = document.getElementById(location.hash.slice(1));
+        if (card?.matches(".project-card")) {
+          card.open = true;
+          card.scrollIntoView({ block: "start" });
+        }
+      }
+      window.addEventListener("hashchange", showProject);
+      showProject();
+    </script>
+    <footer class="site-foot">
       <a href="mailto:linhphuongng.work@gmail.com">linhphuongng.work@gmail.com</a>
       <a href="https://linkedin.com/in/phuong-linh-nguyen-">LinkedIn ↗</a>
     </footer>
