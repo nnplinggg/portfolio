@@ -1,6 +1,3 @@
-*.bin
-claude-501/
-com.apple.launchd*/
-powerlog/
-zeb_def_ipc*
-landing.html
+.preview/
+node_modules/
+.DS_Store

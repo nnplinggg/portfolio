@@ -1,0 +1,15 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Preview portfolio",
+			"type": "shell",
+			"command": "/usr/local/bin/node",
+			"args": [
+				"scripts/preview.cjs"
+			],
+			"isBackground": true,
+			"problemMatcher": []
+		}
+	]
+}
