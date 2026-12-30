@@ -1,636 +1,301 @@
-<!DOCTYPE html>
-
-<html class="scroll-smooth" lang="en"><head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>pling's portfolio</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&amp;family=Montserrat:wght@300;400;600;700&amp;family=Nunito+Sans:wght@300;400;600&amp;display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-      tailwind.config = {
-        darkMode: "class",
-        theme: {
-          extend: {
-            colors: {
-              "surface-container-low": "#f1f1da",
-              "secondary-fixed": "#e2e2d5",
-              "surface-bright": "#f7f7e3",
-              "secondary-fixed-dim": "#c3c3b8",
-              "on-secondary-fixed-variant": "#424240",
-              "on-secondary": "#ffffff",
-              "surface-container-highest": "#dcdcbc",
-              "on-error": "#ffffff",
-              "on-tertiary-container": "#ffb6c8",
-              "primary": "#1d4626",
-              "inverse-primary": "#a4d2a6",
-              "on-tertiary-fixed": "#370b1b",
-              "outline-variant": "#bdbdb2",
-              "on-primary": "#ffffff",
-              "inverse-surface": "#2d2d22",
-              "primary-container": "#355e3b",
-              "surface-dim": "#d5d5b8",
-              "on-secondary-fixed": "#1b1b18",
-              "error": "#ba1a1a",
-              "primary-fixed-dim": "#a4d2a6",
-              "on-tertiary-fixed-variant": "#6b3646",
-              "secondary-container": "#ddddd0",
-              "surface-container-high": "#e4e4ca",
-              "on-primary-fixed-variant": "#274f2e",
-              "outline": "#6b6b60",
-              "surface-variant": "#dcdcbc",
-              "surface-tint": "#3e6844",
-              "primary-fixed": "#bfeec1",
-              "on-primary-fixed": "#002109",
-              "on-error-container": "#93000a",
-              "tertiary-container": "#7c4454",
-              "surface": "#f7f7e3",
-              "error-container": "#ffdad6",
-              "background": "#f7f7e3",
-              "on-surface-variant": "#404040",
-              "on-surface": "#191910",
-              "tertiary-fixed-dim": "#fcb2c5",
-              "secondary": "#5a5a55",
-              "on-tertiary": "#ffffff",
-              "on-background": "#191910",
-              "inverse-on-surface": "#f0f0e0",
-              "tertiary-fixed": "#ffd9e1",
-              "on-primary-container": "#a8d6a9",
-              "surface-container-lowest": "#ffffff",
-              "on-secondary-container": "#5d5d58",
-              "tertiary": "#612d3d",
-              "surface-container": "#eaeade"
-            },
-            fontFamily: {
-              "headline": ["Libre Caslon Text"],
-              "body": ["Montserrat"],
-              "label": ["Nunito Sans"]
-            },
-            borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
-          },
-        },
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Linh Nguyen · Data &amp; Product Management</title>
+    <meta
+      name="description"
+      content="Linh Nguyen’s product work, from personalizing spoken English activities at Pika to prioritizing assessment reviews at Minerva."
+    />
+    <link rel="icon" href="images/sprout.svg" />
+    <link rel="stylesheet" href="portfolio.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="./" aria-label="pling home"
+        ><svg viewBox="0 0 18 17" aria-hidden="true">
+          <path fill="#385e3e" d="M0 3h7v2h2v2h1V3h2V1h6v6h-2v2h-5v2H9v5H7v-6H3V8H1V6H0z" />
+          <path fill="#9bc65d" d="M2 5h4v1h1v2H4V7H2zm10-1h2V3h2v3h-2v1h-2z" /></svg
+        >pling</a
+      >
+      <nav aria-label="Main">
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a
+          class="resume"
+          href="https://drive.google.com/file/d/1wdowQpkSkjEyhA5aJ0UiqxoJsRbc7VKS/view?usp=sharing"
+          >Résumé <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main>
+      <div class="hero">
+        <div>
+          <h1>Linh Nguyen</h1>
+          <p class="role">Data &amp; Product Management</p>
+          <p>
+            I use data to understand where people get stuck and design products that help.<span
+              class="examples"
+            >
+              At Pika, that meant figuring out how an English-learning robot could keep a child engaged.
+              At Minerva, it meant helping admissions reviewers decide which cases needed a second
+              look.</span
+            >
+          </p>
+          <a class="button" href="#experience">Explore my work <span aria-hidden="true">↓</span></a>
+        </div>
+        <img
+          src="images/desk.svg"
+          width="160"
+          height="108"
+          alt="An orange kitten peeks out of a cardboard house beside a toy robot and an open notebook on a wooden desk."
+        />
+      </div>
+      <section id="experience">
+        <h2>
+          <svg viewBox="0 0 24 22" aria-hidden="true">
+            <path
+              fill="#51412f"
+              d="M8 1h8v4h6v2h2v13h-2v2H2v-2H0V7h2V5h6zm2 2v2h4V3z"
+              fill-rule="evenodd"
+            />
+            <path fill="#dda160" d="M2 7h20v5H2zm0 7h20v6H2z" />
+            <path fill="#ffcf82" d="M2 7h20v2H2zm8 4h4v5h-4z" /></svg
+          >Experience
+        </h2>
+        <details id="pika">
+          <summary>
+            <svg class="thumb" viewBox="0 0 40 40" aria-hidden="true">
+              <path fill="#344b3b" d="M19 5h2v7h11v2h2v4h3v9h-3v4h-2v2H8v-2H6v-4H3v-9h3v-4h2v-2h11z" />
+              <path fill="#f7aa49" d="M17 4h6v5h-6zM4 20h2v5H4zm30 0h2v5h-2z" />
+              <path fill="#fffbed" d="M8 14h24v17H8z" />
+              <path fill="#25453c" d="M11 17h18v11H11z" />
+              <path fill="#a2f4ca" d="M14 20h3v4h-3zm9 0h3v4h-3zm-5 5h4v1h-4z" />
+            </svg>
+            <span class="identity"
+              ><strong>Pika / Step Up Education</strong>Product Management Intern</span
+            >
+            <span class="contribution"
+              >I designed how Pika matches a child’s interests to spoken English activities.<b
+                >90+ activity templates</b
+              ></span
+            >
+            <span class="control">See how the matching works</span>
+          </summary>
+          <div class="inside">
+            <h3>From an interest to an invitation</h3>
+            <p>
+              Children practice spoken English with Pika, a learning robot. I designed the matching logic
+              to pick an activity template that fits a child’s interests and use a familiar topic in the
+              opening prompt.
+            </p>
+            <figure>
+              <figcaption>Illustrative example</figcaption>
+              <ol>
+                <li><b>Interest</b>Dinosaurs</li>
+                <li><b>Activity template</b>Guess the animal from clues</li>
+                <li>
+                  <b>Invitation</b>I have three horns and a big frill. Can you guess which dinosaur I am?
+                </li>
+              </ol>
+            </figure>
+          </div>
+        </details>
+        <details id="admissions">
+          <summary>
+            <svg class="thumb" viewBox="0 0 40 40" aria-hidden="true">
+              <path fill="#404234" d="M8 7h7V4h10v3h7v28H8z" />
+              <path fill="#e1a763" d="M10 9h20v24H10z" />
+              <path fill="#fffbed" d="M12 11h16v20H12z" />
+              <path fill="#404234" d="M14 7h12v6H14z" />
+              <path fill="#a3be89" d="M16 7h8v4h-8z" />
+              <path
+                fill="#497346"
+                d="M14 18h2v2h2v-2h2v-2h2v4h-2v2h-2v2h-2v-2h-2zm0 9h12v2H14zm9-8h3v2h-3z"
+              />
+            </svg>
+            <span class="identity"><strong>Minerva Admissions</strong>Data &amp; Product Intern</span>
+            <span class="contribution"
+              >I built a model to help admissions reviewers decide which assessment resets to review
+              first.<b>60,000+ assessments analyzed</b></span
+            >
+            <span class="control">See the review tradeoff</span>
+          </summary>
+          <div class="inside">
+            <h3>Which cases need a second look?</h3>
+            <p>
+              I looked for patterns in failed assessments and used a weighted model to rank cases for
+              review. The question was how many valid resets reviewers could find if they only had time
+              to check part of the queue.
+            </p>
+            <ol>
+              <li>Identify patterns in assessment data</li>
+              <li>Rank reset cases by priority</li>
+              <li>Send priority cases to reviewers</li>
+            </ol>
+            <div class="results">
+              <p>
+                <strong>58% of valid resets recovered</strong>The share of all valid resets the model
+                identified.
+              </p>
+              <p>
+                <strong>49% of manual-review cost, estimated</strong>The projected cost compared with
+                reviewing every case manually.
+              </p>
+            </div>
+          </div>
+        </details>
+      </section>
+      <section id="projects">
+        <h2>
+          <svg viewBox="0 0 24 20" aria-hidden="true">
+            <path fill="#384736" d="M0 1h10v2h2v1h12v16H0z" />
+            <path fill="#96ba74" d="M2 3h6v2h2v1h12v12H2z" />
+            <path fill="#d3e8ae" d="M2 9h20v9H2z" /></svg
+          >Projects
+        </h2>
+        <div class="projects">
+          <article>
+            <h3><small>Xplorators 2026</small>Explainable credit scoring for small businesses</h3>
+            <p>
+              I led technical strategy for a credit score that lenders could explain to small businesses
+              in Viet Nam with little credit history. Our team won Xplorators 2026.
+            </p>
+            <details>
+              <summary>How we explained a score</summary>
+              <p>
+                We used cash flow to assess risk and modeled how much a lender might lose. We used SHAP
+                to show which inputs pushed a business’s risk score up or down.
+              </p>
+              <p>This describes our final entry. RevStream was our earlier Round 2 prototype.</p>
+            </details>
+          </article>
+          <article>
+            <h3><small>Science&amp;</small>Understanding event reach and participant feedback</h3>
+            <p>
+              I built an impact dashboard that brought attendance and feedback together across events.
+            </p>
+            <details>
+              <summary>What the team could compare</summary>
+              <p>
+                Which events drew the largest audiences, and what did participants think of them?
+                Organizers could read feedback alongside attendance for each event and compare the two
+                across the program.
+              </p>
+            </details>
+          </article>
+          <article>
+            <h3><small>Viet Nam Datathon · Top 5%</small>Forecasting revenue and cost of goods sold</h3>
+            <p>
+              I found that Streetwear margins turned negative when discounts exceeded 20%. Our team combined
+              LightGBM, CatBoost and ridge regression to forecast daily revenue and cost of goods sold
+              from January 1, 2023 through July&nbsp;1, 2024.
+            </p>
+            <figure>
+              <svg
+                class="chart"
+                viewBox="0 0 340 207"
+                role="img"
+                aria-label="Monthly forecasts in millions of Vietnamese dong. Revenue and cost of goods sold both peak in May of each year, with revenue above cost in every month."
+              >
+                <text x="4" y="14">Million VND</text>
+                <path stroke="#c4ceb6" d="M36 36H330M36 97H330M36 158H330" />
+                <text x="4" y="41">200</text>
+                <text x="4" y="102">100</text>
+                <text x="19" y="162">0</text>
+                <path stroke="#61735c" stroke-dasharray="3 3" d="M36 22V158" />
+                <text x="42" y="32">Forecast starts</text>
+                <polyline
+                  fill="none"
+                  stroke="#296441"
+                  stroke-width="3"
+                  points="36.0,118.3 53.3,105.8 70.6,69.9 87.9,49.0 105.2,37.6 122.5,46.6 139.8,77.0 157.1,83.9 174.4,98.6 191.6,101.2 208.9,115.8 226.2,119.8 243.5,112.8 260.8,99.0 278.1,66.5 295.4,44.8 312.7,30.2 330.0,40.6"
+                />
+                <polyline
+                  fill="none"
+                  stroke="#a64b23"
+                  stroke-dasharray="6 3"
+                  stroke-width="3"
+                  points="36.0,125.3 53.3,116.6 70.6,83.9 87.9,68.7 105.2,62.6 122.5,68.2 139.8,87.5 157.1,88.5 174.4,108.5 191.6,112.4 208.9,122.4 226.2,123.2 243.5,120.4 260.8,110.5 278.1,80.8 295.4,65.5 312.7,55.4 330.0,61.9"
+                />
+                <text x="13" y="176">Jan 2023</text>
+                <text x="127" y="176">Jul</text>
+                <text x="215" y="176">Jan 2024</text>
+                <text x="304" y="176">Jun</text>
+                <path stroke="#296441" stroke-width="3" d="M8 196h21" />
+                <text x="35" y="201">Revenue</text>
+                <path stroke="#a64b23" stroke-width="3" stroke-dasharray="6 3" d="M121 196h22" />
+                <text x="148" y="201">Cost of goods sold</text>
+              </svg>
+              <figcaption>
+                The model predicts peaks in both revenue and costs in May 2023 and May 2024. Each point
+                totals one full month, so July 2024 is excluded.
+              </figcaption>
+            </figure>
+            <a
+              href="https://github.com/nganhuongg/business-data-analysis-and-prediction/blob/main/src/model_pipeline.ipynb"
+              >View the forecasting notebook ↗</a
+            >
+          </article>
+          <article>
+            <h3><small>Mochi</small>Adapting food products for a new market</h3>
+            <p>
+              I led technical implementation of a hackathon prototype that helps food makers adapt
+              products for a new market. Our demo took a snack from Dhaka to Beppu, Japan.
+            </p>
+            <figure>
+              <a href="images/mochi-packaging.png" aria-label="Open the full-size Mochi packaging screen"
+                ><img
+                  src="images/mochi-packaging.png"
+                  alt="Mochi packaging screen with a Fuchka Onsen box, citrus mascot and before and after controls."
+                  width="1440"
+                  height="900"
+              /></a>
+              <figcaption>
+                The fictional Beppu pilot pairs Bangladeshi fuchka with local citrus and a hot spring
+                theme.
+              </figcaption>
+            </figure>
+            <a href="https://github.com/nnplinggg/borderless-mochi">View the project on GitHub ↗</a>
+          </article>
+        </div>
+        <a class="archive" href="work.html">More projects &amp; community work →</a>
+      </section>
+      <section id="about">
+        <img
+          src="images/main.jpg"
+          width="2268"
+          height="4032"
+          alt="Linh Nguyen sitting by a café window"
+        />
+        <div>
+          <h2>About me</h2>
+          <p>
+            Growing up in Quang Ninh, Viet Nam, I built cardboard houses for stray cats. That’s where the
+            little house at the top of this page comes from. I study Computational Science and Business
+            at Minerva University. Outside of class, I take photographs and tell stories about the
+            communities I’m part of.
+          </p>
+          <a href="voice.html">Photography &amp; stories →</a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="mailto:linhphuongng.work@gmail.com">linhphuongng.work@gmail.com</a>
+      <a href="https://linkedin.com/in/phuong-linh-nguyen-">LinkedIn ↗</a>
+    </footer>
+    <script>
+      function revealCase() {
+        const target = document.getElementById(location.hash.slice(1));
+        if (target?.matches("#experience details")) {
+          target.open = true;
+          target.scrollIntoView();
+        }
       }
+      addEventListener("hashchange", revealCase);
+      revealCase();
     </script>
-<style>
-        .material-symbols-outlined {
-            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-        }
-        .glass-nav {
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-        }
-
-        /* ── Scroll reveal ── */
-        [data-reveal] {
-            opacity: 0;
-            transform: translateY(40px);
-            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        [data-reveal].revealed {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* ── Hero entrance animations ── */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(24px); }
-            to   { opacity: 1; transform: translateY(0); }
-        }
-        .hero-badge   { animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.15s both; }
-        .hero-title   { animation: fadeUp 1s   cubic-bezier(0.16,1,0.3,1) 0.4s  both; }
-        .hero-roles   { animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.75s both; }
-        .hero-minerva { animation: fadeUp 0.7s cubic-bezier(0.16,1,0.3,1) 0.95s both; }
-
-        .hero-glow {
-            text-shadow:
-                0 0 30px rgba(164, 210, 166, 0.9),
-                0 0 60px rgba(164, 210, 166, 0.6),
-                0 0 100px rgba(164, 210, 166, 0.3);
-        }
-
-        /* ── Cursor glow ── */
-        #cursor-glow {
-            pointer-events: none;
-            position: fixed;
-            width: 380px;
-            height: 380px;
-            border-radius: 50%;
-            background: radial-gradient(circle, rgba(164,210,166,0.07) 0%, transparent 68%);
-            transform: translate(-50%, -50%);
-            z-index: 9998;
-            will-change: left, top;
-        }
-
-        /* ── Magnetic cards ── */
-        .magnetic {
-            will-change: transform;
-        }
-
-        /* ── Collage photo parallax layer ── */
-        .collage-layer {
-            will-change: transform;
-        }
-
-        /* ── Contact card shimmer ── */
-        .contact-card {
-            position: relative;
-            overflow: hidden;
-        }
-        .contact-card::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            left: -80%;
-            width: 50%;
-            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.10), transparent);
-            transform: skewX(-18deg);
-            transition: left 0.65s cubic-bezier(0.23, 1, 0.32, 1);
-            pointer-events: none;
-        }
-        .contact-card:hover::after {
-            left: 160%;
-        }
-
-        /* ── Reveal from sides ── */
-        [data-reveal="left"] {
-            opacity: 0;
-            transform: translateX(-28px);
-            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        [data-reveal="right"] {
-            opacity: 0;
-            transform: translateX(28px);
-            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        [data-reveal="left"].revealed,
-        [data-reveal="right"].revealed {
-            opacity: 1;
-            transform: translateX(0);
-        }
-
-        /* ── Builder sub-cards ── */
-        .builder-subcard {
-            opacity: 0;
-            transform: translateY(16px) scale(0.97);
-            transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
-                        box-shadow 0.3s ease;
-        }
-        .builder-card-wrap:hover .subcard-1 {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            transition-delay: 0.05s;
-        }
-        .builder-card-wrap:hover .subcard-2 {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-            transition-delay: 0.15s;
-        }
-        .builder-subcard:hover {
-            box-shadow: 0 20px 60px rgba(0,0,0,0.25);
-            transform: translateY(-2px) scale(1.02) !important;
-        }
-
-        /* ── Scale-in for currently cards ── */
-        [data-reveal-scale] {
-            opacity: 0;
-            transform: scale(0.96) translateY(14px);
-            transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
-                        transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        [data-reveal-scale].revealed {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-        }
-    </style>
-</head>
-<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
-<!-- Top Navigation -->
-<nav id="main-nav" class="fixed top-0 w-full z-50 transition-all duration-500 border-b border-transparent">
-<div class="flex justify-between items-center px-8 py-6 max-w-screen-2xl mx-auto">
-<a class="font-['Libre_Caslon_Text'] text-2xl font-bold tracking-tighter text-[#1A1A1A] dark:text-[#F5F5DC]" href="/">pling's portfolio</a>
-<div class="hidden md:flex items-center gap-10 font-['Libre_Caslon_Text'] text-base tracking-tight">
-<a class="text-[#1A1A1A]/60 dark:text-[#F5F5DC]/60 hover:text-[#1A1A1A] dark:hover:text-[#F5F5DC] transition-colors" href="#about">About</a>
-<a class="text-[#1A1A1A]/60 dark:text-[#F5F5DC]/60 hover:text-[#1A1A1A] dark:hover:text-[#F5F5DC] transition-colors" href="work.html">A Builder</a>
-<a class="text-[#1A1A1A]/60 dark:text-[#F5F5DC]/60 hover:text-[#1A1A1A] dark:hover:text-[#F5F5DC] transition-colors" href="voice.html">A Storyteller</a>
-<a class="text-[#1A1A1A]/60 dark:text-[#F5F5DC]/60 hover:text-[#1A1A1A] dark:hover:text-[#F5F5DC] transition-colors" href="learn.html">A Learner</a>
-</div>
-<a href="https://drive.google.com/file/d/1wdowQpkSkjEyhA5aJ0UiqxoJsRbc7VKS/view?usp=sharing" target="_blank" class="bg-primary text-on-primary px-8 py-2.5 rounded-full font-label text-sm font-semibold tracking-widest uppercase hover:scale-[1.02] active:scale-95 transition-all duration-300">
-            Resume
-        </a>
-</div>
-</nav>
-<main>
-<!-- Hero Section -->
-<section class="relative h-screen flex flex-col justify-center items-center px-6 overflow-hidden">
-<div class="absolute inset-0 z-0">
-<img alt="Atmospheric creative workspace" class="w-full h-full object-cover opacity-50 hero-bg-img" src="images/landing.png"/>
-<div class="absolute inset-0 bg-gradient-to-b from-surface/10 via-transparent via-40% to-surface"></div>
-</div>
-<div class="relative z-10 max-w-5xl text-center space-y-8">
-<div class="hero-badge inline-flex items-center gap-4 bg-primary/90 px-8 py-3 rounded-full border border-primary/30 backdrop-blur-md shadow-lg shadow-primary/20">
-<span class="font-label text-sm tracking-[0.25em] uppercase font-bold text-on-primary">LINH (PHUONG) NGUYEN</span>
-</div>
-<h1 class="hero-title hero-glow font-headline text-5xl md:text-8xl leading-[1.1] text-primary-container tracking-tighter">
-                a builder of<br/><span class="italic font-normal">stories</span> and <span class="italic font-normal">impacts</span>
-</h1>
-<div class="hero-roles flex flex-wrap justify-center gap-x-3 font-body text-[11px] text-on-surface-variant opacity-100 uppercase tracking-widest whitespace-normal font-bold">
-    <span>project manager</span>
-    <span class="text-primary/30">·</span>
-    <span>product manager</span>
-    <span class="text-primary/30">·</span>
-    <span>business analyst</span>
-    <span class="text-primary/30">·</span>
-    <span>storyteller</span>
-    <span class="text-primary/30">·</span>
-    <span>data enthusiast</span>
-</div>
-<!-- Identity Strip -->
-<div class="hero-minerva inline-flex flex-nowrap justify-center items-center gap-3 font-label text-[10px] tracking-[0.25em] uppercase font-bold text-on-surface-variant/70 bg-surface-container-high/30 backdrop-blur-sm px-5 py-2 rounded-full border border-outline-variant/20 whitespace-nowrap">
-<span>Minerva University</span>
-<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
-<span>Computational Science &amp; Business</span>
-<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
-<span>San Francisco, CA</span>
-<span class="w-1 h-1 rounded-full bg-outline-variant"></span>
-<span>Viet Nam</span>
-</div>
-</div>
-</section>
-<!-- Preview Tiles -->
-<section class="max-w-5xl mx-auto px-16 py-24">
-<div class="flex flex-col md:flex-row gap-8">
-<!-- Builder Card — 2/3 width, portrait, with hover sub-cards -->
-<div data-reveal class="group/builder relative bg-surface-container-highest rounded-2xl overflow-visible md:w-2/3 aspect-[4/5] magnetic builder-card-wrap">
-  <!-- Card background -->
-  <div class="absolute inset-0 rounded-2xl overflow-hidden bg-surface-container-highest group-hover/builder:bg-[#1A1A1A] transition-all duration-700">
-    <div class="absolute inset-0 opacity-40 group-hover/builder:opacity-20 transition-opacity">
-      <img alt="Builder" class="w-full h-full object-cover" src="images/builder.jpg"/>
-    </div>
-    <div class="relative h-full p-10 flex flex-col justify-end">
-      <p class="font-body text-sm text-surface/80 opacity-0 group-hover/builder:opacity-100 transition-all duration-500 mb-6 leading-relaxed max-w-sm">Being both a product builder and community builder. I build at the intersection of human-centered design, systems thinking, and social impact.</p>
-      <span class="font-label text-sm tracking-widest uppercase text-primary group-hover/builder:text-surface-container-low transition-colors mb-2 block">My journey as a</span>
-      <h3 class="font-headline text-6xl text-primary-container group-hover/builder:text-surface transition-colors mb-4">Builder</h3>
-      <div class="h-px w-0 group-hover/builder:w-full bg-primary/30 group-hover/builder:bg-surface/30 transition-all duration-700"></div>
-    </div>
-  </div>
-
-  <!-- Hover sub-cards overlay -->
-  <div class="builder-subcards absolute inset-0 pointer-events-none z-20 overflow-visible">
-    <!-- Sub-card 1: Product Projects (upper, left) -->
-    <a href="work.html"
-       class="builder-subcard subcard-1 pointer-events-auto absolute flex items-stretch rounded-xl overflow-hidden shadow-2xl border border-outline-variant/20"
-       style="top: 12%; left: -6%; width: 72%; height: 110px;">
-      <div class="flex-shrink-0" style="width: 44%; height: 100%">
-        <img src="images/product.png" alt="Product Projects" class="w-full h-full object-cover"/>
-      </div>
-      <div class="flex flex-col justify-center px-5 py-4 bg-surface/95 backdrop-blur-md flex-1">
-        <span class="font-label text-[10px] tracking-[0.25em] uppercase text-primary/60 mb-1">Explore</span>
-        <h4 class="font-headline text-lg leading-tight text-on-surface mb-1">My Product Projects</h4>
-        <span class="material-symbols-outlined text-primary text-base">arrow_forward</span>
-      </div>
-    </a>
-
-    <!-- Sub-card 2: Community Projects (lower, right, staggered) -->
-    <a href="work.html#community"
-       class="builder-subcard subcard-2 pointer-events-auto absolute flex items-stretch rounded-xl overflow-hidden shadow-2xl border border-outline-variant/20"
-       style="top: 42%; left: 16%; width: 72%; height: 110px;">
-      <div class="flex-shrink-0" style="width: 44%; height: 100%">
-        <img src="images/community.png" alt="Community Projects" class="w-full h-full object-cover"/>
-      </div>
-      <div class="flex flex-col justify-center px-5 py-4 bg-surface/95 backdrop-blur-md flex-1">
-        <span class="font-label text-[10px] tracking-[0.25em] uppercase text-primary/60 mb-1">Explore</span>
-        <h4 class="font-headline text-lg leading-tight text-on-surface mb-1">My Community Projects</h4>
-        <span class="material-symbols-outlined text-primary text-base">arrow_forward</span>
-      </div>
-    </a>
-  </div>
-</div>
-
-<!-- Right column — Learner + Storyteller stacked, half width, same height as Builder -->
-<div data-reveal class="md:w-1/3 flex flex-col gap-8" style="aspect-ratio:4/5; transition-delay:0.15s">
-<!-- Learner Card -->
-<a class="group relative bg-surface-container-highest rounded-2xl overflow-hidden flex-1 min-h-0 hover:bg-[#1A1A1A] transition-all duration-700 magnetic" href="learn.html">
-<div class="absolute inset-0 opacity-40 group-hover:opacity-20 transition-opacity">
-<img alt="Learner" class="w-full h-full object-cover" src="images/learner.png"/>
-</div>
-<div class="relative h-full p-10 flex flex-col justify-end">
-<p class="font-body text-xs text-surface/80 opacity-0 group-hover:opacity-100 transition-all duration-500 mb-4 leading-relaxed">A social science enthusiast double-majoring in Computational Science and Business at Minerva University. Rotate across 4 continents in a highly interdisciplinary and innovative program.</p>
-<span class="font-label text-xs tracking-widest uppercase text-primary group-hover:text-surface-container-low transition-colors mb-2 block">My journey as a</span>
-<h3 class="font-headline text-4xl text-primary-container group-hover:text-surface transition-colors mb-4">Learner</h3>
-<div class="h-px w-0 group-hover:w-full bg-primary/30 group-hover:bg-surface/30 transition-all duration-700"></div>
-</div>
-</a>
-<!-- Storyteller Card -->
-<a class="group relative bg-surface-container-highest rounded-2xl overflow-hidden flex-1 min-h-0 hover:bg-[#1A1A1A] transition-all duration-700 magnetic" href="voice.html">
-<div class="absolute inset-0 opacity-40 group-hover:opacity-20 transition-opacity">
-<img alt="Storyteller" class="w-full h-full object-cover" src="images/storyteller.jpg"/>
-</div>
-<div class="relative h-full p-10 flex flex-col justify-end">
-<p class="font-body text-xs text-surface/80 opacity-0 group-hover:opacity-100 transition-all duration-500 mb-4 leading-relaxed">National debate runner-up, youth advocate, documentary photographer. I tell stories through arguments, inspiring speeches, and a camera lens.</p>
-<span class="font-label text-xs tracking-widest uppercase text-primary group-hover:text-surface-container-low transition-colors mb-2 block">My journey as a</span>
-<h3 class="font-headline text-4xl text-primary-container group-hover:text-surface transition-colors mb-4">Storyteller</h3>
-<div class="h-px w-0 group-hover:w-full bg-primary/30 group-hover:bg-surface/30 transition-all duration-700"></div>
-</div>
-</a>
-</div>
-</div>
-</section>
-<!-- About Section (Bio only) -->
-<section class="bg-surface-container-low py-24 overflow-hidden" id="about">
-<div class="max-w-screen-xl mx-auto px-16">
-  <div class="flex flex-col md:flex-row items-center gap-10 lg:gap-16">
-    <!-- Left: Collage — 52% width -->
-    <div data-reveal="left" class="relative w-full md:w-[52%] flex-shrink-0 h-[480px] flex items-center justify-center">
-      <div class="absolute top-0 left-4 w-36 h-52 rotate-[-12deg] rounded-lg overflow-hidden shadow-xl z-0 opacity-40"><div class="collage-layer w-full h-full" data-rate="0.07"><img alt="Personal collage" class="w-full h-full object-cover" src="images/main2.jpg"/></div></div>
-      <div class="absolute top-12 right-4 w-48 h-64 rotate-[8deg] rounded-lg overflow-hidden shadow-xl z-0 opacity-40"><div class="collage-layer w-full h-full" data-rate="-0.05"><img alt="Personal collage" class="w-full h-full object-cover scale-110" src="images/main3.jpg"/></div></div>
-      <div class="absolute bottom-0 left-24 w-44 h-32 rotate-[5deg] rounded-lg overflow-hidden shadow-xl z-0 opacity-40"><div class="collage-layer w-full h-full" data-rate="0.04"><img alt="Personal collage" class="w-full h-full object-cover scale-110" src="images/main4.jpg"/></div></div>
-      <div class="relative z-10 w-56 md:w-64 aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl border-8 border-surface-container-low">
-        <img alt="Linh Nguyen Portrait" class="w-full h-full object-cover" src="images/main.jpg"/>
-      </div>
-    </div>
-    <!-- Right: Bio — remaining 48% -->
-    <div class="flex-1">
-      <h2 data-reveal class="font-headline text-4xl md:text-5xl text-primary tracking-tight mb-4" style="transition-delay:0s">About me</h2>
-      <div data-reveal class="h-px w-24 bg-primary/20 mb-6" style="transition-delay:0.08s"></div>
-      <div class="space-y-4">
-        <p data-reveal class="font-body text-sm text-on-surface-variant leading-relaxed" style="transition-delay:0.14s">Hi, I’m Linh — born on Christmas, in Quang Ninh, Vietnam.</p>
-        <p data-reveal class="font-body text-sm text-on-surface-variant leading-relaxed" style="transition-delay:0.2s">I grew up building cardboard houses for stray cats and helping Santa host imaginary classes for Teddy and Barbie.</p>
-        <p data-reveal class="font-body text-sm text-on-surface font-semibold leading-relaxed" style="transition-delay:0.26s">Now, I want to be a Product Manager who bridges the distance between people and what they deserve access to.</p>
-        <p data-reveal class="font-body text-sm text-on-surface-variant leading-relaxed" style="transition-delay:0.32s">As a dreamer and leader, I build products and communities that connect us, humans, through data, technology, and stories — from a youth entrepreneurship club to AI-powered tools for urban planners, strategists, and educators.</p>
-        <p data-reveal class="font-body text-sm text-on-surface-variant leading-relaxed" style="transition-delay:0.38s">Currently CS and Business double major at Minerva University, where I’ll rotate through 4 continents and continue my building journey — and eventually, maybe, go back to host that Santa class for kids in the mountains.</p>
-      </div>
-    </div>
-  </div>
-</div>
-</section>
-<!-- Working Experience Section -->
-<section class="bg-surface-container-low py-24 overflow-hidden">
-<div class="max-w-screen-2xl mx-auto px-8 flex flex-col items-center">
-<div class="w-full max-w-5xl space-y-12">
-<h4 class="font-label text-xs tracking-[0.4em] uppercase font-bold text-primary/60 text-center">Recent Working Experience</h4>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    <!-- Step Up Education -->
-    <div data-reveal-scale class="p-8 rounded-2xl bg-surface border border-outline-variant/10 shadow-sm flex items-start gap-6" style="transition-delay:0s">
-        <span class="material-symbols-outlined text-primary text-3xl">smart_toy</span>
-        <div class="space-y-1">
-            <p class="font-body font-bold text-lg text-on-surface">Product Management Intern</p>
-            <p class="font-body text-sm text-on-surface-variant/70">Step Up Education, Hanoi, Vietnam · <span class="text-on-surface-variant/50">May – Aug 2026</span></p>
-            <div class="h-px bg-outline-variant/30 my-2"></div>
-            <p class="font-body text-xs text-on-surface-variant/70">
-                • Defined retention and AI safety product strategy for Pika, a child-facing AI edtech robot serving 10,000+ users; translated user behavior data and feedback into PRDs, user stories, success metrics, and prioritized Confluence backlogs.<br>
-                • Led end-to-end development of 6 voice-controlled educational games, from ideation and curriculum design to Firebase telemetry planning and playable prototypes; return rate increased by 54%.<br>
-                • Designed Pika Talk's hyper-personalization system by managing Langfuse prompts across 90+ activity templates and LLM mapping logic to personalized favourable seed topics, improving topic relevance and content diversity.<br>
-                • Analyzed data from 10,000+ conversation logs to identify user drop-off patterns, learning gaps, and sensitive interactions; informed prompt redesigns with 63% fewer unsafe responses and a 3.53-minute increase in average session length.
-            </p>
-        </div>
-    </div>
-    <!-- Minerva University -->
-    <div data-reveal-scale class="p-8 rounded-2xl bg-surface border border-outline-variant/10 shadow-sm flex items-start gap-6" style="transition-delay:0.1s">
-        <span class="material-symbols-outlined text-primary text-3xl">school</span>
-        <div class="space-y-1">
-            <p class="font-body font-bold text-lg text-on-surface">Data & Product Intern</p>
-            <p class="font-body text-sm text-on-surface-variant/70">Minerva University Admissions, San Francisco, CA · <span class="text-on-surface-variant/50">2025 – 2026</span></p>
-            <div class="h-px bg-outline-variant/30 my-2"></div>
-            <p class="font-body text-xs text-on-surface-variant/70">
-                • Analyzed 60,000+ QA assessments and admissions challenge responses in Python using Mann-Whitney U, chi-square, and ANOVA tests to identify failure patterns and inform product and workflow decisions.<br>
-                • Produced decision-ready reports and visualizations that supported development of a new AI-assessed challenge and 10+ recommendations across assessment format, UX/UI, and performance metrics.<br>
-                • Built a weighted prioritization model and a grader performance dashboard that recovered 58% of valid resets at predicted 49% of manual-review cost, translating analysis into QA criteria, reviewer training, and operational requirements.
-            </p>
-        </div>
-    </div>
-</div>
-    <!-- My projects link -->
-    <div class="flex justify-center pt-4">
-        <a href="work.html" class="inline-flex items-center gap-2 bg-on-surface text-[#F5F5DC] font-label text-sm font-bold tracking-widest uppercase rounded-full px-8 py-3 hover:scale-[1.03] active:scale-95 transition-all duration-300 shadow-md">
-            My projects
-            <span class="material-symbols-outlined text-base">arrow_forward</span>
-        </a>
-    </div>
-</div>
-</div>
-</section>
-<!-- Technical Stack Section -->
-<section class="bg-surface-container py-32 border-t border-outline-variant/10">
-<div class="max-w-5xl mx-auto px-8 space-y-16">
-    <div data-reveal="left" class="text-center">
-        <h4 class="font-label text-xs tracking-[0.4em] uppercase font-bold text-primary/60">Technical Stack</h4>
-    </div>
-    <div data-reveal="right" class="grid grid-cols-1 md:grid-cols-2 gap-10" style="transition-delay:0.1s">
-
-        <!-- Product -->
-        <div class="space-y-4">
-            <p class="font-body font-bold text-sm text-on-surface uppercase tracking-widest">Product</p>
-            <div class="h-px bg-outline-variant/30"></div>
-            <ul class="font-body text-xs text-on-surface-variant/80 space-y-2 leading-relaxed">
-                <li>User Research (interviews, surveys, usability testing)</li>
-                <li>Problem Framing & Opportunity Sizing</li>
-                <li>Prioritization (RICE, MoSCoW)</li>
-                <li>Agile (Scrum, sprint planning, retros)</li>
-                <li>Roadmapping (short vs long-term alignment)</li>
-                <li>Experimentation (A/B testing, hypothesis design)</li>
-                <li>PRD Writing (clear specs, success metrics)</li>
-                <li>Product Analytics (funnel analysis, retention, cohorting)</li>
-                <li>Product Marketing (positioning, GTM basics)</li>
-            </ul>
-        </div>
-
-        <!-- Tools -->
-        <div class="space-y-4">
-            <p class="font-body font-bold text-sm text-on-surface uppercase tracking-widest">Tools</p>
-            <div class="h-px bg-outline-variant/30"></div>
-            <ul class="font-body text-xs text-on-surface-variant/80 space-y-2 leading-relaxed">
-                <li><span class="font-bold text-on-surface">Figma / Stitch</span> — wireframing, prototyping</li>
-                <li><span class="font-bold text-on-surface">Notion</span> — PRD, roadmaps</li>
-                <li><span class="font-bold text-on-surface">Amplitude</span> — funnel, cohort, retention</li>
-                <li><span class="font-bold text-on-surface">Linear</span> — backlog, sprint planning</li>
-                <li><span class="font-bold text-on-surface">Tableau</span> — data visualization, dashboards</li>
-                <li><span class="font-bold text-on-surface">Google Analytics</span> — traffic analysis, user behavior</li>
-                <li><span class="font-bold text-on-surface">Claude Code</span> — AI-assisted development, prototyping</li>
-            </ul>
-        </div>
-
-        <!-- Data & Technical -->
-        <div class="space-y-4">
-            <p class="font-body font-bold text-sm text-on-surface uppercase tracking-widest">Data & Technical</p>
-            <div class="h-px bg-outline-variant/30"></div>
-            <ul class="font-body text-xs text-on-surface-variant/80 space-y-2 leading-relaxed">
-                <li><span class="font-bold text-on-surface">Python</span> — pandas, NumPy, Matplotlib/Seaborn</li>
-                <li><span class="font-bold text-on-surface">SQL</span> — joins, aggregations, window functions</li>
-                <li><span class="font-bold text-on-surface">JavaScript</span> — DOM manipulation, async basics</li>
-                <li><span class="font-bold text-on-surface">HTML/CSS</span> — responsive layouts</li>
-                <li><span class="font-bold text-on-surface">REST APIs</span> — data fetching, integration basics</li>
-                <li><span class="font-bold text-on-surface">Git / GitHub</span> — version control, branching, collaboration</li>
-                <li><span class="font-bold text-on-surface">R</span> — statistical analysis, ggplot2</li>
-            </ul>
-        </div>
-
-        <!-- Design + Ops + Languages -->
-        <div class="space-y-4">
-            <p class="font-body font-bold text-sm text-on-surface uppercase tracking-widest">Design & Operations</p>
-            <div class="h-px bg-outline-variant/30"></div>
-            <ul class="font-body text-xs text-on-surface-variant/80 space-y-2 leading-relaxed">
-                <li><span class="font-bold text-on-surface">Design</span> — Figma</li>
-                <li><span class="font-bold text-on-surface">Operations</span> — Event & Program Ops · Stakeholder Management · Fundraising & Partnerships</li>
-                <li><span class="font-bold text-on-surface">Languages</span> — Vietnamese (native) · English (C1 — IELTS 8.0)</li>
-            </ul>
-        </div>
-
-        <!-- Certifications -->
-        <div class="space-y-4">
-            <p class="font-body font-bold text-sm text-on-surface uppercase tracking-widest">Certifications</p>
-            <div class="h-px bg-outline-variant/30"></div>
-            <ul class="font-body text-xs text-on-surface-variant/80 space-y-2 leading-relaxed">
-                <li>Python for Data Science, AI & Development — <span class="text-on-surface">IBM</span> (Dec 2025)</li>
-                <li>Breaking Into Product Management (Dec 2025)</li>
-            </ul>
-        </div>
-
-    </div>
-</div>
-</section>
-<!-- Contact Section -->
-<section class="py-40 bg-surface border-t border-outline-variant/10" id="contact">
-<div class="max-w-4xl mx-auto px-8 text-center space-y-16">
-<div data-reveal="left" class="space-y-4">
-<h2 class="font-headline text-6xl text-primary-container">Let's chat!</h2>
-<p class="font-body text-on-surface-variant uppercase tracking-widest text-sm">I'm always happy to connect, share and learn.</p>
-</div>
-<div class="grid md:grid-cols-3 gap-6 text-left">
-<a class="group contact-card p-6 rounded-xl bg-surface-container-high hover:bg-primary transition-all duration-500" href="mailto:linhphuongng.work@gmail.com">
-<p class="font-label text-[10px] tracking-[0.2em] uppercase text-primary/60 group-hover:text-surface/60 mb-2 transition-colors">Email</p>
-<p class="font-body text-sm text-on-surface group-hover:text-surface transition-colors font-medium truncate">linhphuongng.work@gmail.com</p>
-</a>
-<a class="group contact-card p-6 rounded-xl bg-surface-container-high hover:bg-primary transition-all duration-500" href="tel:+16282466995">
-<p class="font-label text-[10px] tracking-[0.2em] uppercase text-primary/60 group-hover:text-surface/60 mb-2 transition-colors">Phone</p>
-<p class="font-body text-sm text-on-surface group-hover:text-surface transition-colors font-medium">(+1) 628-246-6995</p>
-</a>
-<a class="group contact-card p-6 rounded-xl bg-surface-container-high hover:bg-primary transition-all duration-500" href="https://linkedin.com/in/phuong-linh-nguyen-" target="_blank">
-<p class="font-label text-[10px] tracking-[0.2em] uppercase text-primary/60 group-hover:text-surface/60 mb-2 transition-colors">LinkedIn</p>
-<p class="font-body text-sm text-on-surface group-hover:text-surface transition-colors font-medium">phuong-linh-nguyen-</p>
-</a>
-</div>
-<div class="flex justify-center">
-<a class="bg-primary text-on-primary px-12 py-4 rounded-full font-label text-sm font-semibold tracking-widest uppercase hover:scale-[1.05] transition-transform duration-300 shadow-2xl shadow-primary/20 flex items-center gap-3" href="https://drive.google.com/file/d/1wdowQpkSkjEyhA5aJ0UiqxoJsRbc7VKS/view?usp=sharing">
-<span class="material-symbols-outlined text-base">download</span>
-                    Download Full Resume
-                </a>
-</div>
-</div>
-</section>
-</main>
-<!-- Footer -->
-<footer class="w-full pt-20 pb-10 bg-surface-container-low dark:bg-[#1A1A1A] border-t border-outline-variant/10">
-<div class="flex flex-col md:flex-row justify-between items-start px-12 max-w-screen-2xl mx-auto gap-12">
-<div class="max-w-xs">
-<span class="font-['Libre_Caslon_Text'] text-xl mb-4 block text-primary dark:text-[#F5F5DC]">pling's portfolio</span>
-<p class="font-['Montserrat'] text-[10px] tracking-widest uppercase text-on-surface-variant/70 leading-relaxed">
-                © pling's portfolio.
-            </p>
-</div>
-<div class="flex flex-wrap gap-12">
-<div class="space-y-4">
-<p class="font-['Montserrat'] text-xs font-bold tracking-[0.3em] uppercase text-primary">Explore</p>
-<div class="flex flex-col gap-2 font-['Montserrat'] text-xs tracking-widest uppercase text-on-surface-variant">
-<a class="hover:text-primary transition-all" href="#about">About</a>
-<a class="hover:text-primary transition-all" href="work.html">Work</a>
-<a class="hover:text-primary transition-all" href="voice.html">Stories</a>
-</div>
-</div>
-<div class="space-y-4">
-<p class="font-['Montserrat'] text-xs font-bold tracking-[0.3em] uppercase text-primary">Connect</p>
-<div class="flex flex-col gap-2 font-['Montserrat'] text-xs tracking-widest uppercase text-on-surface-variant">
-<a class="hover:text-primary transition-all" href="mailto:linhphuongng.work@gmail.com">Email</a>
-<a class="hover:text-primary transition-all" href="https://linkedin.com/in/phuong-linh-nguyen-">LinkedIn</a>
-<a class="hover:text-primary transition-all" href="https://drive.google.com/file/d/1wdowQpkSkjEyhA5aJ0UiqxoJsRbc7VKS/view?usp=sharing" target="_blank">Resume</a>
-</div>
-</div>
-</div>
-</div>
-</footer>
-<script>
-    // ── Scroll reveal (supports data-reveal, data-reveal="left/right", data-reveal-scale) ──
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('revealed');
-                revealObserver.unobserve(entry.target);
-            }
-        });
-    }, { threshold: 0.12 });
-
-    document.querySelectorAll('[data-reveal], [data-reveal-scale]').forEach(el => revealObserver.observe(el));
-
-    // ── Nav scroll behaviour ──
-    const nav = document.getElementById('main-nav');
-    window.addEventListener('scroll', () => {
-        if (window.scrollY > 40) {
-            nav.classList.add('bg-[#f7f7e3]/80', 'backdrop-blur-xl', 'border-outline-variant/10');
-            nav.classList.remove('border-transparent');
-        } else {
-            nav.classList.remove('bg-[#f7f7e3]/80', 'backdrop-blur-xl', 'border-outline-variant/10');
-            nav.classList.add('border-transparent');
-        }
-    }, { passive: true });
-
-    // ── Cursor glow ──
-    const glowEl = document.createElement('div');
-    glowEl.id = 'cursor-glow';
-    document.body.appendChild(glowEl);
-    let mouseX = window.innerWidth / 2, mouseY = window.innerHeight / 2;
-    let glowX = mouseX, glowY = mouseY;
-    document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
-    (function animateCursor() {
-        glowX += (mouseX - glowX) * 0.08;
-        glowY += (mouseY - glowY) * 0.08;
-        glowEl.style.left = glowX + 'px';
-        glowEl.style.top  = glowY + 'px';
-        requestAnimationFrame(animateCursor);
-    })();
-
-    // ── Hero image parallax ──
-    const heroBg = document.querySelector('.hero-bg-img');
-    if (heroBg) {
-        window.addEventListener('scroll', () => {
-            heroBg.style.transform = `translateY(${window.scrollY * 0.32}px) scale(1.05)`;
-        }, { passive: true });
-        heroBg.style.transform = 'translateY(0) scale(1.05)';
-    }
-
-    // ── Collage photo parallax ──
-    const collageLayers = document.querySelectorAll('.collage-layer');
-    const collageSection = document.querySelector('#about');
-    if (collageLayers.length && collageSection) {
-        window.addEventListener('scroll', () => {
-            const rect = collageSection.getBoundingClientRect();
-            const progress = (window.innerHeight * 0.5 - rect.top) / rect.height;
-            collageLayers.forEach(layer => {
-                const rate = parseFloat(layer.dataset.rate) || 0.05;
-                layer.style.transform = `translateY(${progress * rate * 200}px)`;
-            });
-        }, { passive: true });
-    }
-
-    // ── Magnetic cards ──
-    document.querySelectorAll('.magnetic').forEach(card => {
-        card.addEventListener('mousemove', e => {
-            const r = card.getBoundingClientRect();
-            const dx = (e.clientX - r.left - r.width  / 2) / r.width;
-            const dy = (e.clientY - r.top  - r.height / 2) / r.height;
-            const strength = 10;
-            card.style.transform = `translate(${dx * strength}px, ${dy * strength}px)`;
-        });
-        card.addEventListener('mouseleave', () => {
-            card.style.transition = 'transform 0.6s cubic-bezier(0.23, 1, 0.32, 1)';
-            card.style.transform = '';
-            setTimeout(() => card.style.transition = '', 600);
-        });
-        card.addEventListener('mouseenter', () => {
-            card.style.transition = 'transform 0.15s ease-out';
-        });
-    });
-</script>
-</body></html>
+  </body>
+</html>

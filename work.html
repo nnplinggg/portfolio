@@ -1,1310 +1,153 @@
-<!DOCTYPE html>
-<html class="scroll-smooth" lang="en">
-<head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>pling's work</title>
-<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;500;600;700&family=Nunito+Sans:wght@300;400;600;700&display=swap" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
-<script id="tailwind-config">
-  tailwind.config = {
-    darkMode: "class",
-    theme: {
-      extend: {
-        colors: {
-          "surface-container-low": "#f1f1da",
-          "secondary-fixed": "#e2e2d5",
-          "surface-bright": "#f7f7e3",
-          "secondary-fixed-dim": "#c3c3b8",
-          "on-secondary-fixed-variant": "#424240",
-          "on-secondary": "#ffffff",
-          "surface-container-highest": "#dcdcbc",
-          "on-error": "#ffffff",
-          "on-tertiary-container": "#ffb6c8",
-          "primary": "#1d4626",
-          "inverse-primary": "#a4d2a6",
-          "on-tertiary-fixed": "#370b1b",
-          "outline-variant": "#bdbdb2",
-          "on-primary": "#ffffff",
-          "inverse-surface": "#2d2d22",
-          "primary-container": "#355e3b",
-          "surface-dim": "#d5d5b8",
-          "on-secondary-fixed": "#1b1b18",
-          "error": "#ba1a1a",
-          "primary-fixed-dim": "#a4d2a6",
-          "on-tertiary-fixed-variant": "#6b3646",
-          "secondary-container": "#ddddd0",
-          "surface-container-high": "#e4e4ca",
-          "on-primary-fixed-variant": "#274f2e",
-          "outline": "#6b6b60",
-          "surface-variant": "#dcdcbc",
-          "surface-tint": "#3e6844",
-          "primary-fixed": "#bfeec1",
-          "on-primary-fixed": "#002109",
-          "on-error-container": "#93000a",
-          "tertiary-container": "#7c4454",
-          "surface": "#f7f7e3",
-          "error-container": "#ffdad6",
-          "background": "#f7f7e3",
-          "on-surface-variant": "#404040",
-          "on-surface": "#191910",
-          "tertiary-fixed-dim": "#fcb2c5",
-          "secondary": "#5a5a55",
-          "on-tertiary": "#ffffff",
-          "on-background": "#191910",
-          "inverse-on-surface": "#f0f0e0",
-          "tertiary-fixed": "#ffd9e1",
-          "on-primary-container": "#a8d6a9",
-          "surface-container-lowest": "#ffffff",
-          "on-secondary-container": "#5d5d58",
-          "tertiary": "#612d3d",
-          "surface-container": "#eaeade"
-        },
-        fontFamily: {
-          "headline": ["Libre Caslon Text"],
-          "body": ["Montserrat"],
-          "label": ["Nunito Sans"]
-        },
-        borderRadius: {"DEFAULT": "0.5rem", "lg": "1rem", "xl": "1.5rem", "full": "9999px"},
-      },
-    },
-  }
-</script>
-<style>
-  .material-symbols-outlined {
-    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
-  }
-
-  /* Tab toggle */
-  .section-panel { display: none; }
-  .section-panel.active { display: block; }
-
-  /* Card entrance animation */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(24px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .card-animate {
-    animation: fadeUp 0.5s ease both;
-  }
-  .card-animate:nth-child(1)  { animation-delay: 0.05s; }
-  .card-animate:nth-child(2)  { animation-delay: 0.10s; }
-  .card-animate:nth-child(3)  { animation-delay: 0.15s; }
-  .card-animate:nth-child(4)  { animation-delay: 0.20s; }
-  .card-animate:nth-child(5)  { animation-delay: 0.25s; }
-  .card-animate:nth-child(6)  { animation-delay: 0.30s; }
-  .card-animate:nth-child(7)  { animation-delay: 0.35s; }
-
-  /* Hero text stagger */
-  @keyframes heroFade {
-    from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
-  .hero-line { opacity: 0; animation: heroFade 0.7s ease forwards; }
-  .hero-line:nth-child(1) { animation-delay: 0.1s; }
-  .hero-line:nth-child(2) { animation-delay: 0.25s; }
-  .hero-line:nth-child(3) { animation-delay: 0.4s; }
-  .hero-line:nth-child(4) { animation-delay: 0.55s; }
-
-  /* Subtle horizontal rule divider */
-  .divider {
-    width: 48px;
-    height: 1px;
-    background: #1d4626;
-    opacity: 0.25;
-  }
-
-  /* Tag pill hover lift */
-  .tag-pill {
-    display: inline-block;
-    padding: 2px 10px;
-    border-radius: 999px;
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    font-family: 'Nunito Sans', sans-serif;
-    font-weight: 600;
-    background: #eaeade;
-    color: #404040;
-    border: 1px solid #bdbdb240;
-    transition: background 0.2s, color 0.2s;
-  }
-  .tag-pill:hover {
-    background: #1d4626;
-    color: #ffffff;
-  }
-
-  /* Tab active state */
-  .tab-btn {
-    position: relative;
-    padding: 10px 28px;
-    font-family: 'Libre Caslon Text', serif;
-    font-size: 1rem;
-    color: #40404070;
-    border: none;
-    border-radius: 999px;
-    transition: color 0.3s, background 0.3s;
-    cursor: pointer;
-    background: none;
-    letter-spacing: -0.01em;
-  }
-  .tab-btn.active {
-    color: #ffffff;
-    background: #191910;
-  }
-  .tab-btn:hover:not(.active) {
-    color: #191910;
-  }
-
-  /* Card hover (legacy) */
-  .project-card {
-    transition: box-shadow 0.3s ease, transform 0.3s ease;
-  }
-
-  /* Flip Card */
-  .flip-card {
-    perspective: 1200px;
-    height: 520px;
-    cursor: pointer;
-  }
-  .flip-card.wide {
-    height: 780px;
-  }
-  .flip-card-inner {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1);
-    transform-style: preserve-3d;
-  }
-  .flip-card.flipped .flip-card-inner {
-    transform: rotateY(180deg);
-  }
-
-  /* Flip hint — card back */
-  .flip-card-back .flip-hint {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 8.5px;
-    letter-spacing: 0.18em;
-    font-weight: 600;
-    color: rgba(255,255,255,0.18);
-    padding-top: 10px;
-    text-transform: uppercase;
-    flex-shrink: 0;
-  }
-  .flip-card-front,
-  .flip-card-back {
-    position: absolute;
-    inset: 0;
-    backface-visibility: hidden;
-    -webkit-backface-visibility: hidden;
-    border-radius: 1rem;
-    padding: 1.25rem 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.75rem;
-    overflow: hidden;
-  }
-  .flip-card-front {
-    background: #eaeade;
-    border: 1px solid rgba(193, 201, 190, 0.2);
-  }
-  .flip-card-back {
-    transform: rotateY(180deg);
-    background: #1d4626;
-    border: 1px solid rgba(191, 238, 193, 0.12);
-    overflow-y: auto;
-  }
-  .flip-btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    background: #1A1A1A;
-    color: #ffffff;
-    font-size: 20px;
-    font-weight: 700;
-    cursor: pointer;
-    flex-shrink: 0;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.18);
-    user-select: none;
-  }
-  /* 16:9 image grid — product + community builder (except Beezniz portrait) */
-  #product-cards .flip-card-front .grid,
-  #community-cards .flip-card-front .grid {
-    flex: none;
-  }
-  #product-cards .flip-card-front .grid img,
-  #community-cards .flip-card-front .grid:not(.pizan-grid) img:not([style*="grid-row"]) {
-    aspect-ratio: 16 / 9;
-    height: auto;
-    width: 100%;
-  }
-
-  .img-placeholder {
-    background: linear-gradient(135deg, #dcdcbc 0%, #d0d1b8 100%);
-    border-radius: 0.75rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: #b5b9a8;
-  }
-  .bullet-item-back {
-    display: flex;
-    align-items: flex-start;
-  }
-  .bullet-item-back::before {
-    content: '';
-    display: inline-block;
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: #a4d2a6;
-    opacity: 0.7;
-    margin-right: 10px;
-    flex-shrink: 0;
-    margin-top: 7px;
-  }
-  .tag-pill-back {
-    display: inline-block;
-    padding: 2px 10px;
-    border-radius: 999px;
-    font-size: 10px;
-    letter-spacing: 0.06em;
-    font-family: 'Nunito Sans', sans-serif;
-    font-weight: 600;
-    background: rgba(255,255,255,0.07);
-    color: rgba(191,238,193,0.7);
-    border: 1px solid rgba(191,238,193,0.18);
-  }
-
-  /* Bullet dot */
-  .bullet-item::before {
-    content: '';
-    display: inline-block;
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: #1d4626;
-    opacity: 0.5;
-    margin-right: 10px;
-    flex-shrink: 0;
-    margin-top: 7px;
-  }
-  .bullet-item {
-    display: flex;
-    align-items: flex-start;
-  }
-
-  /* Type badge */
-  .type-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 3px 12px;
-    border-radius: 999px;
-    font-family: 'Nunito Sans', sans-serif;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-  }
-  .type-badge-project {
-    background: #bfeec120;
-    color: #1d4626;
-    border: 1px solid #bfeec160;
-  }
-  .type-badge-internship {
-    background: #ffd9e120;
-    color: #612d3d;
-    border: 1px solid #ffd9e160;
-  }
-  .type-badge-competition {
-    background: #ddddd050;
-    color: #424240;
-    border: 1px solid #c3c3b860;
-  }
-  .type-badge-founded {
-    background: #355e3b20;
-    color: #1d4626;
-    border: 1px solid #355e3b40;
-  }
-
-  /* Section heading line accent */
-  .section-eyebrow {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .section-eyebrow::before {
-    content: '';
-    display: block;
-    width: 28px;
-    height: 1px;
-    background: #1d4626;
-    opacity: 0.4;
-  }
-</style>
-</head>
-<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
-
-<!-- Top Navigation -->
-<nav class="fixed top-0 w-full z-50 bg-[#f7f7e3]/80 backdrop-blur-xl border-b border-outline-variant/10">
-  <div class="flex justify-between items-center px-8 py-6 max-w-screen-2xl mx-auto">
-    <a class="font-['Libre_Caslon_Text'] text-2xl font-bold tracking-tighter text-[#1A1A1A]" href="index.html">pling's portfolio</a>
-    <div class="hidden md:flex items-center gap-10 font-['Libre_Caslon_Text'] text-base tracking-tight">
-      <a class="text-[#1A1A1A]/60 hover:text-[#1A1A1A] transition-colors" href="index.html#about">About</a>
-      <a class="text-[#1A1A1A] border-b border-primary/40 pb-0.5" href="work.html">A Builder</a>
-      <a class="text-[#1A1A1A]/60 hover:text-[#1A1A1A] transition-colors" href="voice.html">A Storyteller</a>
-      <a class="text-[#1A1A1A]/60 hover:text-[#1A1A1A] transition-colors" href="learn.html">A Learner</a>
-    </div>
-    <a href="https://drive.google.com/file/d/17WH657P9wHj_Cy8bElt9a9oK9d4sfFd_/view?usp=sharing" class="bg-primary text-on-primary px-8 py-2.5 rounded-full font-label text-sm font-semibold tracking-widest uppercase hover:scale-[1.02] active:scale-95 transition-all duration-300">
-      Resume
-    </a>
-  </div>
-</nav>
-
-<main>
-
-<!-- Page Hero -->
-<section class="pt-40 pb-20 px-8 max-w-screen-2xl mx-auto">
-  <div class="max-w-4xl">
-    <h1 class="hero-line font-headline text-5xl md:text-7xl leading-[1.05] text-on-surface tracking-tighter mb-8">
-      I build wherever the structure is <span class="italic text-primary-container">missing</span><br/>and the need is <span class="italic text-primary-container">real.</span>
-    </h1>
-    <p class="hero-line font-body text-base md:text-lg text-on-surface-variant leading-relaxed max-w-2xl">
-      I am drawn to the ambiguity of systemic problems, where the problems are not well-defined and the people it affects are under-served.
-    </p>
-    <p class="hero-line font-body text-base md:text-lg text-on-surface-variant leading-relaxed max-w-2xl mt-4">
-      My main focus is on accessibility and education technology.
-    </p>
-    <!-- Quick stat strip -->
-    <div class="hero-line mt-12 flex flex-wrap gap-x-8 gap-y-4">
-      <div class="flex flex-col gap-0.5">
-        <span class="font-headline text-3xl text-primary">13+</span>
-        <span class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant/70">Projects & Initiatives</span>
-      </div>
-      <div class="w-px bg-outline-variant/40 self-stretch hidden md:block"></div>
-      <div class="flex flex-col gap-0.5">
-        <span class="font-headline text-3xl text-primary">10,000+</span>
-        <span class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant/70">Community Members Reached</span>
-      </div>
-      <div class="w-px bg-outline-variant/40 self-stretch hidden md:block"></div>
-      <div class="flex flex-col gap-0.5">
-        <span class="font-headline text-3xl text-primary">1st</span>
-        <span class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant/70">Prize in Innovation</span>
-      </div>
-      <div class="w-px bg-outline-variant/40 self-stretch hidden md:block"></div>
-      <div class="flex flex-col gap-0.5">
-        <span class="font-headline text-3xl text-primary">5 years</span>
-        <span class="font-label text-[10px] tracking-widest uppercase text-on-surface-variant/70">of Continuous Building</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- Section Toggle -->
-<div class="sticky top-[73px] z-40 bg-surface/90 backdrop-blur-md border-b border-outline-variant/20">
-  <div class="max-w-screen-2xl mx-auto px-8">
-    <div class="flex items-center gap-2 py-3">
-      <button class="tab-btn active" id="tab-product" onclick="switchTab('product')">As a Product Builder</button>
-      <button class="tab-btn" id="tab-community" onclick="switchTab('community')">As a Community Builder</button>
-    </div>
-  </div>
-</div>
-
-<!-- ──────────────────────────────────────── -->
-<!-- SECTION A: PRODUCT BUILDER -->
-<!-- ──────────────────────────────────────── -->
-<div class="section-panel active" id="panel-product">
-  <section class="max-w-screen-2xl mx-auto px-8 py-20">
-
-    <!-- Section intro -->
-    <div class="mb-16 max-w-xl">
-      <div class="section-eyebrow font-label text-[10px] tracking-[0.25em] uppercase font-bold text-primary/60 mb-4">
-        Section A
-      </div>
-      <h2 class="font-headline text-3xl text-on-surface tracking-tight">Product Builder</h2>
-    </div>
-
-    <!-- Cards grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="product-cards">
-
-      <!-- Card: TeachMap -->
-      <div class="flip-card card-animate">
-        <div class="flip-card-inner">
-
-          <!-- Front -->
-          <div class="flip-card-front">
-            <div class="flex items-start justify-between gap-2">
-              <span class="type-badge type-badge-project">
-                <span class="material-symbols-outlined" style="font-size:13px;font-variation-settings:'FILL' 1,'wght' 400">trophy</span>
-                Project · Berkeley SodaHack · March 2026
-              </span>
-              <div class="flip-btn mt-1">↻</div>
-            </div>
-            <div>
-              <h3 class="font-headline text-2xl text-on-surface leading-tight tracking-tight">TeachMap</h3>
-              <p class="font-label text-xs text-on-surface-variant/70 tracking-wide mt-0.5">Teacher Allocation Optimizer</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag-pill">gap analysis</span>
-          <span class="tag-pill">edtech</span>
-          <span class="tag-pill">systems design</span>
-          <span class="tag-pill">civictech</span>
-          <span class="tag-pill">Python</span>
-          <span class="tag-pill">Figma</span>
-          <span class="tag-pill">social impact</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2 flex-1" style="min-height:160px">
-              <img class="w-full h-full object-cover rounded-xl" src="images/projects/teachmap/img1.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/teachmap/img2.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/teachmap/img3.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/teachmap/img4.png" alt=""/>
-            </div>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Work archive · Linh Nguyen</title>
+    <meta name="description" content="An archive of Linh Nguyen’s product and community projects." />
+    <link rel="icon" href="images/sprout.svg" />
+    <link rel="stylesheet" href="portfolio.css" />
+  </head>
+  <body>
+    <header>
+      <a class="logo" href="./" aria-label="pling home"
+        ><svg viewBox="0 0 18 17" aria-hidden="true">
+          <path fill="#385e3e" d="M0 3h7v2h2v2h1V3h2V1h6v6h-2v2h-5v2H9v5H7v-6H3V8H1V6H0z" />
+          <path fill="#9bc65d" d="M2 5h4v1h1v2H4V7H2zm10-1h2V3h2v3h-2v1h-2z" /></svg
+        >pling</a
+      >
+      <nav aria-label="Main">
+        <a href="./#experience">Experience</a>
+        <a href="./#projects">Projects</a>
+        <a href="./#about">About</a>
+        <a
+          class="resume"
+          href="https://drive.google.com/file/d/1wdowQpkSkjEyhA5aJ0UiqxoJsRbc7VKS/view?usp=sharing"
+          >Résumé <span aria-hidden="true">↗</span></a
+        >
+      </nav>
+    </header>
+    <main class="work">
+      <h1>Work archive</h1>
+      <section id="product">
+        <h2>Products</h2>
+        <article>
+          <h3><a href="teachmap.html">TeachMap →</a></h3>
+          <div>
+            I designed workflows for district officers to allocate teachers, handle midyear shortages and
+            check whether assignments were fair.
           </div>
-
-          <!-- Back -->
-          <div class="flip-card-back">
-            <a href="teachmap.html" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 text-white rounded-full px-6 py-2.5 font-label text-xs font-semibold tracking-widest uppercase transition-colors border border-white/15">
-              View Details
-            </a>
-            <div class="border-t border-white/20 my-3"></div>
-            <p class="font-body text-sm text-white/80 leading-relaxed">Teacher distribution across Vietnam's 51 mountainous provinces is manual, inequitable, and opaque. Working with backend developers, we translated this government planning failure into a <span class="text-[#a4d2a6] font-medium">Min-Cost Max-Flow optimization problem</span> with equity-weighted fairness constraints — and delivered a functional website for this optimization engine.</p>
-            <ul class="space-y-2">
-              <li class="bullet-item-back font-body text-sm text-white/75"><span>Led problem and gap analysis, scoped to itinerant teacher pool (5–15% of provincial workforce)</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Prioritized and designed 3 use cases for district education officers: annual allocation, mid-year emergency reallocation, equity audit/reporting</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Architected CSV data schemas; generated synthetic datasets for Ha Giang and Lai Chau via Python</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Authored evidence-based problem document for government, NGO, and hackathon audiences (MOET, UNICEF Vietnam, World Bank)</span></li>
-            </ul>
-            <p class="flip-hint">click again to flip back</p>
-            <div class="flex flex-wrap gap-1.5 pt-2">
-              <span class="tag-pill-back">gap analysis</span>
-          <span class="tag-pill-back">edtech</span>
-          <span class="tag-pill-back">systems design</span>
-          <span class="tag-pill-back">civictech</span>
-          <span class="tag-pill-back">Python</span>
-          <span class="tag-pill-back">Figma</span>
-          <span class="tag-pill-back">social impact</span>
-            </div>
+        </article>
+        <article>
+          <h3><a href="https://github.com/nnplinggg/tasco-map-food-intelligence">Tasco Maps →</a></h3>
+          <div>Food intelligence and local discovery.</div>
+        </article>
+        <article>
+          <h3><a href="xanhinsights.html">XanhInsights →</a></h3>
+          <div>
+            I designed a dashboard for urban planners to compare vegetation, surface temperature and air
+            quality using NASA data.
           </div>
-
-        </div>
-      </div>
-
-      <!-- Card: XanhInsights -->
-      <div class="flip-card card-animate">
-        <div class="flip-card-inner">
-
-          <!-- Front -->
-          <div class="flip-card-front">
-            <div class="flex items-start justify-between gap-2">
-              <span class="type-badge type-badge-project">
-                <span class="material-symbols-outlined" style="font-size:13px;font-variation-settings:'FILL' 1,'wght' 400">satellite_alt</span>
-                Project · NASA Space Apps Challenge · Oct 2025
-              </span>
-              <div class="flip-btn mt-1">↻</div>
-            </div>
-            <div>
-              <h3 class="font-headline text-2xl text-on-surface leading-tight tracking-tight">XanhInsights</h3>
-              <p class="font-label text-xs text-on-surface-variant/70 tracking-wide mt-0.5">Urban Planner Dashboard</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag-pill">product management</span>
-          <span class="tag-pill">UX design</span>
-          <span class="tag-pill">data visualization</span>
-          <span class="tag-pill">climate tech</span>
-          <span class="tag-pill">cross-functional leadership</span>
-          <span class="tag-pill">Figma</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2 flex-1" style="min-height:160px">
-              <img class="w-full h-full object-cover rounded-xl" src="images/projects/xanhinsights/img1.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/xanhinsights/img2.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/xanhinsights/img3.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/xanhinsights/img4.png" alt=""/>
-            </div>
+        </article>
+        <article>
+          <h3>Creativity Explored</h3>
+          <div>
+            I led five researchers studying why families dropped out before their first visit. We
+            designed a school referral workflow for young artists with disabilities.
           </div>
-
-          <!-- Back -->
-          <div class="flip-card-back">
-            <a href="xanhinsights.html" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 text-white rounded-full px-6 py-2.5 font-label text-xs font-semibold tracking-widest uppercase transition-colors border border-white/15">
-              View Details
-            </a>
-            <div class="border-t border-white/20 my-3"></div>
-            <p class="font-body text-sm text-white/80 leading-relaxed">Existing climate tools were built for scientists, not decision-makers. XanhInsights translates <span class="text-[#a4d2a6] font-medium">NASA satellite data</span> into an actionable dashboard for urban planners making green infrastructure investments.</p>
-            <ul class="space-y-2">
-              <li class="bullet-item-back font-body text-sm text-white/75"><span>Defined problem, product strategy, feature system and led team of 5 to develop a functional system and prototype</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Collaborated with backend developers (C++, Python, JavaScript)</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Integrated NASA datasets: NDVI (vegetation health), LST (land surface temperature), AOD (air quality)</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Led UX/UI in Figma, centering planner workflows not scientist workflows</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Owned the storytelling, user flow and strategy recommendation layer</span></li>
-            </ul>
-            <p class="flip-hint">click again to flip back</p>
-            <div class="flex flex-wrap gap-1.5 pt-2">
-              <span class="tag-pill-back">product management</span>
-          <span class="tag-pill-back">UX design</span>
-          <span class="tag-pill-back">data visualization</span>
-          <span class="tag-pill-back">climate tech</span>
-          <span class="tag-pill-back">cross-functional leadership</span>
-          <span class="tag-pill-back">Figma</span>
-            </div>
+        </article>
+        <article>
+          <h3>
+            <a href="images/projects/bossense/img4.png" title="Open the Bossense feature map"
+              >Bossense →</a
+            >
+          </h3>
+          <div>
+            I interviewed early-career employees and designed a prompt flow to turn ambiguous messages
+            from managers into actionable tasks.
           </div>
-
-        </div>
-      </div>
-
-      <!-- Card: Creativity Explored -->
-      <div class="flip-card card-animate">
-        <div class="flip-card-inner">
-
-          <!-- Front -->
-          <div class="flip-card-front">
-            <div class="flex items-start justify-between gap-2">
-              <span class="type-badge type-badge-internship">
-                <span class="material-symbols-outlined" style="font-size:13px;font-variation-settings:'FILL' 1,'wght' 400">diversity_3</span>
-                Internship · Team Manager · Aug 2025 – Present
-              </span>
-              <div class="flip-btn mt-1">↻</div>
-            </div>
-            <div>
-              <h3 class="font-headline text-2xl text-on-surface leading-tight tracking-tight">Creativity Explored</h3>
-              <p class="font-label text-xs text-on-surface-variant/70 tracking-wide mt-0.5">Referral Product for Disability-Affirming Youth Art Program</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag-pill">gap analysis</span>
-          <span class="tag-pill">UX research</span>
-          <span class="tag-pill">accessibility</span>
-          <span class="tag-pill">nonprofit</span>
-          <span class="tag-pill">stakeholder mapping</span>
-          <span class="tag-pill">product strategy</span>
-          <span class="tag-pill">disability-affirming design</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2 flex-1" style="min-height:160px">
-              <img class="w-full h-full object-cover rounded-xl" src="images/projects/creativity-explored/img1.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/creativity-explored/img2.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/creativity-explored/img3.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/creativity-explored/img4.png" alt=""/>
-            </div>
+        </article>
+        <article>
+          <h3>
+            <a href="https://drive.google.com/file/d/19CutD4L5a39g-ZulpeLdWLrLZZ9fbvrI/view?usp=sharing"
+              >Navigo →</a
+            >
+          </h3>
+          <div>
+            I interviewed students about gaps in career guidance and designed a platform that connects
+            their interests and skills to possible careers.
           </div>
-
-          <!-- Back -->
-          <div class="flip-card-back">
-            <a href="#" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 text-white rounded-full px-6 py-2.5 font-label text-xs font-semibold tracking-widest uppercase transition-colors border border-white/15 cursor-default" onclick="return false">
-              View Details <span class="opacity-40 font-normal normal-case tracking-normal text-[10px]">(coming soon)</span>
-            </a>
-            <div class="border-t border-white/20 my-3"></div>
-            <p class="font-body text-sm text-white/80 leading-relaxed">A San Francisco nonprofit serving <span class="text-[#a4d2a6] font-medium">neurodivergent teen artists</span> was losing families before they arrived. I led the research to find out why — and built a product to fix the gap.</p>
-            <ul class="space-y-2">
-              <li class="bullet-item-back font-body text-sm text-white/75"><span>Led team of 5 student researchers to conduct user research, identifying awareness and attendance drop-offs</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Ran stakeholder journey mapping across 3 groups: families, educators, neurodivergent teen students</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Identified friction per group: messaging gaps (families), referral gaps (educators), access gaps (students)</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Synthesized findings into unified friction map</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Co-developed a referral product as a distribution channel for schools and parents</span></li>
-            </ul>
-            <p class="flip-hint">click again to flip back</p>
-            <div class="flex flex-wrap gap-1.5 pt-2">
-              <span class="tag-pill-back">gap analysis</span>
-          <span class="tag-pill-back">UX research</span>
-          <span class="tag-pill-back">accessibility</span>
-          <span class="tag-pill-back">nonprofit</span>
-          <span class="tag-pill-back">stakeholder mapping</span>
-          <span class="tag-pill-back">product strategy</span>
-          <span class="tag-pill-back">disability-affirming design</span>
-            </div>
+        </article>
+        <article>
+          <h3>
+            <a href="https://drive.google.com/file/d/1jeF1LXSz4Z1xuQ7B5CnQzBtG359j3M9I/view?usp=sharing"
+              >PepperSmart →</a
+            >
+          </h3>
+          <div>
+            I worked with pepper farmers to define what to monitor and coordinated development of soil
+            moisture, temperature and humidity sensors.
           </div>
-
-        </div>
-      </div>
-
-      <!-- Card: Bossense -->
-      <div class="flip-card card-animate">
-        <div class="flip-card-inner">
-
-          <!-- Front -->
-          <div class="flip-card-front">
-            <div class="flex items-start justify-between gap-2">
-              <span class="type-badge type-badge-competition">
-                <span class="material-symbols-outlined" style="font-size:13px;font-variation-settings:'FILL' 1,'wght' 400">smart_toy</span>
-                Product · PM Course Final Project · Dec 2025
-              </span>
-              <div class="flip-btn mt-1">↻</div>
-            </div>
-            <div>
-              <h3 class="font-headline text-2xl text-on-surface leading-tight tracking-tight">Bossense</h3>
-              <p class="font-label text-xs text-on-surface-variant/70 tracking-wide mt-0.5">AI Workplace Communication Assistant</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag-pill">product management</span>
-          <span class="tag-pill">AI/ML</span>
-          <span class="tag-pill">user research</span>
-          <span class="tag-pill">UX design</span>
-          <span class="tag-pill">MVP scoping</span>
-          <span class="tag-pill">prompt engineering</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2 flex-1" style="min-height:160px">
-              <img class="w-full h-full object-cover rounded-xl" src="images/projects/bossense/img1.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/bossense/img2.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/bossense/img3.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/bossense/img4.png" alt=""/>
-            </div>
+        </article>
+        <article>
+          <h3>Scafold</h3>
+          <div>
+            I researched how an AI assistant could help early-stage founders organize information and
+            plan outreach.
           </div>
-
-          <!-- Back -->
-          <div class="flip-card-back">
-            <a href="https://www.figma.com/board/iS84hZDQvaoNVGrqDJ49J1/BPM-12--TEAM-3---NEW-PRODUCT?node-id=0-1&p=f&t=a9R4MgLjOmiZKiTe-0" target="_blank" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 text-white rounded-full px-6 py-2.5 font-label text-xs font-semibold tracking-widest uppercase transition-colors border border-white/15">
-              View Details
-            </a>
-            <div class="border-t border-white/20 my-3"></div>
-            <p class="font-body text-sm text-white/80 leading-relaxed">Managers communicate ambiguously, and freshers absorb the cost. Bossense <span class="text-[#a4d2a6] font-medium">parses manager messages</span> to extract tasks, deadlines, and urgency — then generates context-aware reply suggestions.</p>
-            <ul class="space-y-2">
-              <li class="bullet-item-back font-body text-sm text-white/75"><span>Conducted 5+ user interviews, synthesized job steps and user journey maps</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Produced problem statements from pattern analysis</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Scoped MVP prioritization by frequency and pain severity</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Designed full AI prompt flow: intent detection, response generation, fallback handling</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Produced complete docs: ORD, activity diagram, Figma wireframe</span></li>
-            </ul>
-            <p class="flip-hint">click again to flip back</p>
-            <div class="flex flex-wrap gap-1.5 pt-2">
-              <span class="tag-pill-back">product management</span>
-          <span class="tag-pill-back">AI/ML</span>
-          <span class="tag-pill-back">user research</span>
-          <span class="tag-pill-back">UX design</span>
-          <span class="tag-pill-back">MVP scoping</span>
-          <span class="tag-pill-back">prompt engineering</span>
-            </div>
+        </article>
+      </section>
+      <section id="community">
+        <h2>Community</h2>
+        <article>
+          <h3>The Beezniz</h3>
+          <div>
+            I built a youth entrepreneurship curriculum in Quang Ninh. Our club connected students with
+            more than 40 local businesses.
           </div>
-
-        </div>
-      </div>
-
-      <!-- Card: Navigo -->
-      <div class="flip-card card-animate">
-        <div class="flip-card-inner">
-
-          <!-- Front -->
-          <div class="flip-card-front">
-            <div class="flex items-start justify-between gap-2">
-              <span class="type-badge type-badge-founded">
-                <span class="material-symbols-outlined" style="font-size:13px;font-variation-settings:'FILL' 1,'wght' 400">emoji_events</span>
-                Start-up Competition · 1st Prize, Quang Ninh Province · Dec 2024
-              </span>
-              <div class="flip-btn mt-1">↻</div>
-            </div>
-            <div>
-              <h3 class="font-headline text-2xl text-on-surface leading-tight tracking-tight">Navigo</h3>
-              <p class="font-label text-xs text-on-surface-variant/70 tracking-wide mt-0.5">AI Career Orientation Platform</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag-pill">product strategy</span>
-          <span class="tag-pill">education technology</span>
-          <span class="tag-pill">AI/ML</span>
-          <span class="tag-pill">user research</span>
-          <span class="tag-pill">pitching</span>
-          <span class="tag-pill">market research</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2 flex-1" style="min-height:160px">
-              <img class="w-full h-full object-cover rounded-xl" src="images/projects/navigo/img1.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/navigo/img2.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/navigo/img3.jpg" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/navigo/img4.jpg" alt=""/>
-            </div>
+        </article>
+        <article>
+          <h3>BeezCamp</h3>
+          <div>
+            I raised about 25 million VND and designed six entrepreneurship workshops for a three-day
+            camp.
           </div>
-
-          <!-- Back -->
-          <div class="flip-card-back">
-            <a href="https://drive.google.com/file/d/19CutD4L5a39g-ZulpeLdWLrLZZ9fbvrI/view?usp=sharing" target="_blank" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 text-white rounded-full px-6 py-2.5 font-label text-xs font-semibold tracking-widest uppercase transition-colors border border-white/15">
-              View Details
-            </a>
-            <div class="border-t border-white/20 my-3"></div>
-            <p class="font-body text-sm text-white/80 leading-relaxed">Vietnamese high schoolers navigate major career decisions with almost no structured guidance. Navigo <span class="text-[#a4d2a6] font-medium">personalizes career pathways</span> by interests, skills, and live labor market demand.</p>
-            <ul class="space-y-2">
-              <li class="bullet-item-back font-body text-sm text-white/75"><span>Market research + 10+ student interviews → mapped failure points in existing guidance systems</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Designed platform architecture: AI assessments + recommendation logic + experiential learning pathways</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Produced full PRD and pitch deck</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Led product strategy and storytelling → First Prize</span></li>
-            </ul>
-            <p class="flip-hint">click again to flip back</p>
-            <div class="flex flex-wrap gap-1.5 pt-2">
-              <span class="tag-pill-back">product strategy</span>
-          <span class="tag-pill-back">education technology</span>
-          <span class="tag-pill-back">AI/ML</span>
-          <span class="tag-pill-back">user research</span>
-          <span class="tag-pill-back">pitching</span>
-          <span class="tag-pill-back">market research</span>
-            </div>
+        </article>
+        <article>
+          <h3>HS14</h3>
+          <div>
+            I ran a peer mentoring day where 20 students offered free guidance across 13 subjects.
           </div>
-
-        </div>
-      </div>
-
-      <!-- Card: PepperSmart -->
-      <div class="flip-card card-animate">
-        <div class="flip-card-inner">
-
-          <!-- Front -->
-          <div class="flip-card-front">
-            <div class="flex items-start justify-between gap-2">
-              <span class="type-badge type-badge-competition">
-                <span class="material-symbols-outlined" style="font-size:13px;font-variation-settings:'FILL' 1,'wght' 400">yard</span>
-                Start-up Competition · Top 20, Bach Khoa Innovation · March 2025
-              </span>
-              <div class="flip-btn mt-1">↻</div>
-            </div>
-            <div>
-              <h3 class="font-headline text-2xl text-on-surface leading-tight tracking-tight">PepperSmart</h3>
-              <p class="font-label text-xs text-on-surface-variant/70 tracking-wide mt-0.5">Smart Crop Monitoring System</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag-pill">IoT</span>
-          <span class="tag-pill">hardware/software</span>
-          <span class="tag-pill">agritech</span>
-          <span class="tag-pill">product vision</span>
-          <span class="tag-pill">field research</span>
-          <span class="tag-pill">technical roadmap</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2 flex-1" style="min-height:160px">
-              <img class="w-full h-full object-cover rounded-xl" src="images/projects/peppersmart/img1.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/peppersmart/img2.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/peppersmart/img3.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/peppersmart/img4.png" alt=""/>
-            </div>
+        </article>
+        <article>
+          <h3>Dreampie</h3>
+          <div>
+            I led a team of more than 30 volunteers. We raised 10 million VND for Phi Nhu Boarding School
+            in Lao Cai.
           </div>
-
-          <!-- Back -->
-          <div class="flip-card-back">
-            <a href="https://drive.google.com/file/d/1jeF1LXSz4Z1xuQ7B5CnQzBtG359j3M9I/view?usp=sharing" target="_blank" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 text-white rounded-full px-6 py-2.5 font-label text-xs font-semibold tracking-widest uppercase transition-colors border border-white/15">
-              View Details
-            </a>
-            <div class="border-t border-white/20 my-3"></div>
-            <p class="font-body text-sm text-white/80 leading-relaxed">Smallholder pepper farmers have no early warning for crop disease. PepperSmart monitors <span class="text-[#a4d2a6] font-medium">soil moisture, temperature, and humidity</span> in real time to enable early detection.</p>
-            <ul class="space-y-2">
-              <li class="bullet-item-back font-body text-sm text-white/75"><span>Field research with farmers → problem framing and system requirements</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Translated agricultural pain points into feasible IoT architecture</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Coordinated hardware and software development tracks</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Authored technical roadmap</span></li>
-            </ul>
-            <p class="flip-hint">click again to flip back</p>
-            <div class="flex flex-wrap gap-1.5 pt-2">
-              <span class="tag-pill-back">IoT</span>
-          <span class="tag-pill-back">hardware/software</span>
-          <span class="tag-pill-back">agritech</span>
-          <span class="tag-pill-back">product vision</span>
-          <span class="tag-pill-back">field research</span>
-          <span class="tag-pill-back">technical roadmap</span>
-            </div>
+        </article>
+        <article>
+          <h3>Fireflies Volunteer Group</h3>
+          <div>
+            I organized volunteer trips to remote communities. We distributed more than 900 packs of warm
+            clothing, books and supplies.
           </div>
-
-        </div>
-      </div>
-
-          <!-- Back -->
-          <div class="flip-card-back">
-            <a href="#" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 text-white rounded-full px-6 py-2.5 font-label text-xs font-semibold tracking-widest uppercase transition-colors border border-white/15 cursor-default" onclick="return false">
-              View Details <span class="opacity-40 font-normal normal-case tracking-normal text-[10px]">(coming soon)</span>
-            </a>
-            <div class="border-t border-white/20 my-3"></div>
-            <p class="font-body text-sm text-white/80 leading-relaxed">Scafold is an <span class="text-[#a4d2a6] font-medium">AI agent for early-stage founders</span> — structuring information flow, decision-making support, and outreach for people operating without institutional resources.</p>
-            <ul class="space-y-2">
-              <li class="bullet-item-back font-body text-sm text-white/75"><span>UX research and feature strategy for Scafold</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Led a Sponsorship and Partnership Task Force streamlining fundraising systems for a legacy program empowering young founders across Asia</span></li>
-            </ul>
-            <p class="flip-hint">click again to flip back</p>
-            <div class="flex flex-wrap gap-1.5 pt-2">
-              <span class="tag-pill-back">product management</span>
-          <span class="tag-pill-back">AI agent</span>
-          <span class="tag-pill-back">UX research</span>
-          <span class="tag-pill-back">startup ecosystem</span>
-          <span class="tag-pill-back">partnerships</span>
-          <span class="tag-pill-back">Asia</span>
-            </div>
+        </article>
+        <article>
+          <h3>The Pizan Project</h3>
+          <div>
+            I led finance and partnerships for a gender equality initiative and organized a fundraising
+            prom that drew over 600 people.
           </div>
-
-        </div>
-      </div>
-
-    </div>
-
-
-  </section>
-</div>
-
-<!-- ──────────────────────────────────────── -->
-<!-- SECTION B: COMMUNITY BUILDER -->
-<!-- ──────────────────────────────────────── -->
-<div class="section-panel" id="panel-community">
-  <section class="max-w-screen-2xl mx-auto px-8 py-20">
-
-    <!-- Section intro -->
-    <div class="mb-16 max-w-xl">
-      <div class="section-eyebrow font-label text-[10px] tracking-[0.25em] uppercase font-bold text-primary/60 mb-4">
-        Section B
-      </div>
-      <h2 class="font-headline text-3xl text-on-surface tracking-tight">Community Builder</h2>
-      <p class="font-body text-sm text-on-surface-variant mt-3 leading-relaxed">
-        I dedicated my high school years to initiating and leading social impact programs, focusing on youth empowerment in Quang Ninh province.
+        </article>
+      </section>
+      <p>
+        <a href="learn.html">Learning journal</a> · <a href="voice.html">Photography &amp; stories</a>
       </p>
-    </div>
-
-    <!-- Cards grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6" id="community-cards">
-
-      <!-- Card: The Beezniz -->
-      <div class="flip-card card-animate wide lg:col-span-2">
-        <div class="flip-card-inner">
-
-          <!-- Front -->
-          <div class="flip-card-front">
-            <div class="flex items-start justify-between gap-2">
-              <span class="type-badge type-badge-founded">
-                <span class="material-symbols-outlined" style="font-size:13px;font-variation-settings:'FILL' 1,'wght' 400">hub</span>
-                Founded · Aug 2023 – Aug 2025 · now advisor
-              </span>
-              <div class="flip-btn mt-1">↻</div>
-            </div>
-            <div>
-              <h3 class="font-headline text-2xl text-on-surface leading-tight tracking-tight">The Beezniz</h3>
-              <p class="font-label text-xs text-on-surface-variant/70 tracking-wide mt-0.5">Career Orientation and Youth Entrepreneurship Club of Quang Ninh Province</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag-pill">leadership</span>
-          <span class="tag-pill">community building</span>
-          <span class="tag-pill">entrepreneurship education</span>
-          <span class="tag-pill">institutional relations</span>
-          <span class="tag-pill">program design</span>
-          <span class="tag-pill">stakeholder management</span>
-            </div>
-            <div class="flex-1 grid gap-2" style="min-height:320px; grid-template-columns: 1fr 1fr 1fr; grid-template-rows: 1fr 1fr;">
-              <img class="w-full h-full object-cover rounded-xl" src="images/projects/beezniz/portrait.jpg" alt="" style="grid-row: span 2;"/>
-              <img class="w-full h-full object-cover rounded-xl" src="images/projects/beezniz/img1.jpg" alt=""/>
-              <img class="w-full h-full object-cover rounded-xl" src="images/projects/beezniz/img2.jpg" alt=""/>
-              <img class="w-full h-full object-cover rounded-xl" src="images/projects/beezniz/img3.jpg" alt=""/>
-              <img class="w-full h-full object-cover rounded-xl" src="images/projects/beezniz/img4.jpg" alt=""/>
-            </div>
-          </div>
-
-          <!-- Back -->
-          <div class="flip-card-back">
-            <a href="#" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 text-white rounded-full px-6 py-2.5 font-label text-xs font-semibold tracking-widest uppercase transition-colors border border-white/15 cursor-default" onclick="return false">
-              View Details <span class="opacity-40 font-normal normal-case tracking-normal text-[10px]">(coming soon)</span>
-            </a>
-            <div class="border-t border-white/20 my-3"></div>
-            <p class="font-body text-sm text-white/80 leading-relaxed">I was long wondering why my province's youth was so talented, and yet there is no community where we can discover all our abilities and career path with local resources. I decided to do something about it. I <span class="text-[#a4d2a6] font-medium">cold reached out to businesses and local government officials</span>, then asking potential peers for collab as core team, building long-term strategy, identity positioning, training curriculum. And to our delight, the club was the <span class="text-[#a4d2a6] font-medium">first student-led one to be recognized by the Youth Federation of Viet Nam</span> in my province.</p>
-            <ul class="space-y-2">
-              <li class="bullet-item-back font-body text-sm text-white/75"><span>Reached out to government officials, Youth Union administrators, and business leaders until they agreed to support a student-led initiative</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Earned official recognition from Vietnam Youth Federation as the first and only student entrepreneurship club in the province</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Secured mentorship from Ha Long City Investment and Startup Club</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Grew to 50+ active members/year, 5,000+ Facebook followers</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Designed curriculum from scratch, ran pilot workshops, iterated on format</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Connected students with 40+ local businesses</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Transitioned to advisor after presidency term to ensure continuity</span></li>
-            </ul>
-            <p class="flip-hint">click again to flip back</p>
-            <div class="flex flex-wrap gap-1.5 pt-2">
-              <span class="tag-pill-back">leadership</span>
-          <span class="tag-pill-back">community building</span>
-          <span class="tag-pill-back">entrepreneurship education</span>
-          <span class="tag-pill-back">institutional relations</span>
-          <span class="tag-pill-back">program design</span>
-          <span class="tag-pill-back">stakeholder management</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Card: BeezCamp -->
-      <div class="flip-card card-animate">
-        <div class="flip-card-inner">
-
-          <!-- Front -->
-          <div class="flip-card-front">
-            <div class="flex items-start justify-between gap-2">
-              <span class="type-badge type-badge-founded">
-                <span class="material-symbols-outlined" style="font-size:13px;font-variation-settings:'FILL' 1,'wght' 400">sunny</span>
-                Initiated · June 2024 – Aug 2024
-              </span>
-              <div class="flip-btn mt-1">↻</div>
-            </div>
-            <div>
-              <h3 class="font-headline text-2xl text-on-surface leading-tight tracking-tight">BeezCamp</h3>
-              <p class="font-label text-xs text-on-surface-variant/70 tracking-wide mt-0.5">Youth Entrepreneurship Summer Camp</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag-pill">event operations</span>
-          <span class="tag-pill">curriculum design</span>
-          <span class="tag-pill">fundraising</span>
-          <span class="tag-pill">leadership</span>
-          <span class="tag-pill">community building</span>
-          <span class="tag-pill">end-to-end execution</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2 flex-1" style="min-height:160px">
-              <img class="w-full h-full object-cover rounded-xl" src="images/projects/beezcamp/img1.jpg" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/beezcamp/img2.jpg" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/beezcamp/img3.jpg" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/beezcamp/img4.jpg" alt=""/>
-            </div>
-          </div>
-
-          <!-- Back -->
-          <div class="flip-card-back">
-            <a href="#" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 text-white rounded-full px-6 py-2.5 font-label text-xs font-semibold tracking-widest uppercase transition-colors border border-white/15 cursor-default" onclick="return false">
-              View Details <span class="opacity-40 font-normal normal-case tracking-normal text-[10px]">(coming soon)</span>
-            </a>
-            <div class="border-t border-white/20 my-3"></div>
-            <p class="font-body text-sm text-white/80 leading-relaxed">The province had never had a student-led academic entrepreneurship camp. I built one <span class="text-[#a4d2a6] font-medium">end-to-end</span> — from learning outcomes to fundraising to day-of execution.</p>
-            <ul class="space-y-2">
-              <li class="bullet-item-back font-body text-sm text-white/75"><span>Designed full learning experience: objectives, curriculum, case content, competition format</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>6 intensive workshops over 3 days, 30 core participants, 50+ observers</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Secured ~25M VND in funding through stakeholder negotiation, managed sponsorship and partnerships</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Managed all operations, logistics, vendor relationships</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Connected provincial youth with universities and real businesses</span></li>
-            </ul>
-            <p class="flip-hint">click again to flip back</p>
-            <div class="flex flex-wrap gap-1.5 pt-2">
-              <span class="tag-pill-back">event operations</span>
-          <span class="tag-pill-back">curriculum design</span>
-          <span class="tag-pill-back">fundraising</span>
-          <span class="tag-pill-back">leadership</span>
-          <span class="tag-pill-back">community building</span>
-          <span class="tag-pill-back">end-to-end execution</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Card: HS14 -->
-      <div class="flip-card card-animate">
-        <div class="flip-card-inner">
-
-          <!-- Front -->
-          <div class="flip-card-front">
-            <div class="flex items-start justify-between gap-2">
-              <span class="type-badge type-badge-founded">
-                <span class="material-symbols-outlined" style="font-size:13px;font-variation-settings:'FILL' 1,'wght' 400">groups</span>
-                Co-founded · May 2023 – Aug 2025
-              </span>
-              <div class="flip-btn mt-1">↻</div>
-            </div>
-            <div>
-              <h3 class="font-headline text-2xl text-on-surface leading-tight tracking-tight">HS14</h3>
-              <p class="font-label text-xs text-on-surface-variant/70 tracking-wide mt-0.5">Quang Ninh Province Students' Sharing Community</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag-pill">community building</span>
-          <span class="tag-pill">education access</span>
-          <span class="tag-pill">content strategy</span>
-          <span class="tag-pill">peer mentorship</span>
-          <span class="tag-pill">social impact</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2 flex-1" style="min-height:160px">
-              <img class="w-full h-full object-cover rounded-xl" src="images/projects/hs14/img1.jpg" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/hs14/img2.jpg" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/hs14/img3.jpg" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/hs14/img4.jpg" alt=""/>
-            </div>
-          </div>
-
-          <!-- Back -->
-          <div class="flip-card-back">
-            <a href="#" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 text-white rounded-full px-6 py-2.5 font-label text-xs font-semibold tracking-widest uppercase transition-colors border border-white/15 cursor-default" onclick="return false">
-              View Details <span class="opacity-40 font-normal normal-case tracking-normal text-[10px]">(coming soon)</span>
-            </a>
-            <div class="border-t border-white/20 my-3"></div>
-            <p class="font-body text-sm text-white/80 leading-relaxed">Students in Quang Ninh had no centralized, province-specific peer knowledge network. <span class="text-[#a4d2a6] font-medium">HS14 filled that gap</span> — and still does.</p>
-            <ul class="space-y-2">
-              <li class="bullet-item-back font-body text-sm text-white/75"><span>Grew Facebook community to 5,000+ members</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Designed discussion hubs with local speakers: 80+ attendees, 15+ schools</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Ran Exploring Day: 20 top students across 13 subjects gave free mentorship to others</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Created mentorship access for students in remote areas who had no other route</span></li>
-            </ul>
-            <p class="flip-hint">click again to flip back</p>
-            <div class="flex flex-wrap gap-1.5 pt-2">
-              <span class="tag-pill-back">community building</span>
-          <span class="tag-pill-back">education access</span>
-          <span class="tag-pill-back">content strategy</span>
-          <span class="tag-pill-back">peer mentorship</span>
-          <span class="tag-pill-back">social impact</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Card: Dreampie -->
-      <div class="flip-card card-animate">
-        <div class="flip-card-inner">
-
-          <!-- Front -->
-          <div class="flip-card-front">
-            <div class="flex items-start justify-between gap-2">
-              <span class="type-badge type-badge-founded">
-                <span class="material-symbols-outlined" style="font-size:13px;font-variation-settings:'FILL' 1,'wght' 400">favorite</span>
-                Founded · June 2023 – Nov 2023 · advisor next seasons
-              </span>
-              <div class="flip-btn mt-1">↻</div>
-            </div>
-            <div>
-              <h3 class="font-headline text-2xl text-on-surface leading-tight tracking-tight">Dreampie</h3>
-              <p class="font-label text-xs text-on-surface-variant/70 tracking-wide mt-0.5">Charity Fundraising Project</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag-pill">social entrepreneurship</span>
-          <span class="tag-pill">fundraising</span>
-          <span class="tag-pill">operations</span>
-          <span class="tag-pill">leadership</span>
-          <span class="tag-pill">community impact</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2 flex-1" style="min-height:160px">
-              <img class="w-full h-full object-cover rounded-xl" src="images/projects/dreampie/img1.jpg" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/dreampie/img2.jpg" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/dreampie/img3.jpg" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/dreampie/img4.jpg" alt=""/>
-            </div>
-          </div>
-
-          <!-- Back -->
-          <div class="flip-card-back">
-            <a href="#" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 text-white rounded-full px-6 py-2.5 font-label text-xs font-semibold tracking-widest uppercase transition-colors border border-white/15 cursor-default" onclick="return false">
-              View Details <span class="opacity-40 font-normal normal-case tracking-normal text-[10px]">(coming soon)</span>
-            </a>
-            <div class="border-t border-white/20 my-3"></div>
-            <p class="font-body text-sm text-white/80 leading-relaxed">My first non-profit startup where I led end-to-end operations, then donated the proceeds to construct a <span class="text-[#a4d2a6] font-medium">boarding school in remote Lao Cai</span>.</p>
-            <ul class="space-y-2">
-              <li class="bullet-item-back font-body text-sm text-white/75"><span>Founded the first student-led fundraising project officially supported by the school's Youth Union</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Managed full operations: business planning, pricing, production, communications, finance</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Led 30+ collaborators; 600+ purchases → raised 10M VND for Phi Nhu Boarding School, Lao Cai</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Season 2 (without me) expanded to support children in Gaza</span></li>
-            </ul>
-            <p class="flip-hint">click again to flip back</p>
-            <div class="flex flex-wrap gap-1.5 pt-2">
-              <span class="tag-pill-back">social entrepreneurship</span>
-          <span class="tag-pill-back">fundraising</span>
-          <span class="tag-pill-back">operations</span>
-          <span class="tag-pill-back">leadership</span>
-          <span class="tag-pill-back">community impact</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Card: Fireflies -->
-      <div class="flip-card card-animate">
-        <div class="flip-card-inner">
-
-          <!-- Front -->
-          <div class="flip-card-front">
-            <div class="flex items-start justify-between gap-2">
-              <span class="type-badge type-badge-competition">
-                <span class="material-symbols-outlined" style="font-size:13px;font-variation-settings:'FILL' 1,'wght' 400">volunteer_activism</span>
-                Board Member · May 2022 – Aug 2023
-              </span>
-              <div class="flip-btn mt-1">↻</div>
-            </div>
-            <div>
-              <h3 class="font-headline text-2xl text-on-surface leading-tight tracking-tight">Fireflies Volunteer Group</h3>
-              <p class="font-label text-xs text-on-surface-variant/70 tracking-wide mt-0.5">Children's Welfare & Community Service</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag-pill">volunteerism</span>
-          <span class="tag-pill">event management</span>
-          <span class="tag-pill">community service</span>
-          <span class="tag-pill">leadership</span>
-          <span class="tag-pill">children's welfare</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2 flex-1" style="min-height:160px">
-              <img class="w-full h-full object-cover rounded-xl" src="images/projects/fireflies/img1.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/fireflies/img2.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/fireflies/img3.png" alt=""/>
-          <img class="w-full h-full object-cover rounded-xl" src="images/projects/fireflies/img4.png" alt=""/>
-            </div>
-          </div>
-
-          <!-- Back -->
-          <div class="flip-card-back">
-            <a href="#" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 text-white rounded-full px-6 py-2.5 font-label text-xs font-semibold tracking-widest uppercase transition-colors border border-white/15 cursor-default" onclick="return false">
-              View Details <span class="opacity-40 font-normal normal-case tracking-normal text-[10px]">(coming soon)</span>
-            </a>
-            <div class="border-t border-white/20 my-3"></div>
-            <p class="font-body text-sm text-white/80 leading-relaxed">My first structured experience <span class="text-[#a4d2a6] font-medium">organizing for children in need</span> — reaching the most remote corners of Quang Ninh.</p>
-            <ul class="space-y-2">
-              <li class="bullet-item-back font-body text-sm text-white/75"><span>Directed volunteer events for 50+ volunteers across Quang Ninh Province</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Led 10+ charity trips to remote areas: Binh Lieu, Ba Che, Ha Giang, Sa Pa</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Provided 900+ packs of warm clothing, books, and supplies to ethnic minority children</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Ran a fundraising prom attracting 600+ attendants</span></li>
-            </ul>
-            <p class="flip-hint">click again to flip back</p>
-            <div class="flex flex-wrap gap-1.5 pt-2">
-              <span class="tag-pill-back">volunteerism</span>
-          <span class="tag-pill-back">event management</span>
-          <span class="tag-pill-back">community service</span>
-          <span class="tag-pill-back">leadership</span>
-          <span class="tag-pill-back">children's welfare</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-      <!-- Card: The Pizan Project -->
-      <div class="flip-card card-animate">
-        <div class="flip-card-inner">
-
-          <!-- Front -->
-          <div class="flip-card-front">
-            <div class="flex items-start justify-between gap-2">
-              <span class="type-badge type-badge-competition">
-                <span class="material-symbols-outlined" style="font-size:13px;font-variation-settings:'FILL' 1,'wght' 400">female</span>
-                Leadership Role · Apr 2023 – Aug 2023
-              </span>
-              <div class="flip-btn mt-1">↻</div>
-            </div>
-            <div>
-              <h3 class="font-headline text-2xl text-on-surface leading-tight tracking-tight">The Pizan Project</h3>
-              <p class="font-label text-xs text-on-surface-variant/70 tracking-wide mt-0.5">Gender Equality Initiative</p>
-            </div>
-            <div class="flex flex-wrap gap-1.5">
-              <span class="tag-pill">partnerships</span>
-          <span class="tag-pill">fundraising</span>
-          <span class="tag-pill">gender equity</span>
-          <span class="tag-pill">external relations</span>
-          <span class="tag-pill">social impact</span>
-            </div>
-            <div class="grid grid-cols-2 gap-2 pizan-grid">
-              <img class="w-full object-cover rounded-xl" style="aspect-ratio:9/16" src="images/projects/pizan/img1.png" alt=""/>
-              <img class="w-full object-cover rounded-xl" style="aspect-ratio:9/16" src="images/projects/pizan/img2.png" alt=""/>
-            </div>
-          </div>
-
-          <!-- Back -->
-          <div class="flip-card-back">
-            <a href="#" class="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/18 text-white rounded-full px-6 py-2.5 font-label text-xs font-semibold tracking-widest uppercase transition-colors border border-white/15 cursor-default" onclick="return false">
-              View Details <span class="opacity-40 font-normal normal-case tracking-normal text-[10px]">(coming soon)</span>
-            </a>
-            <div class="border-t border-white/20 my-3"></div>
-            <p class="font-body text-sm text-white/80 leading-relaxed">A gender equality initiative with <span class="text-[#a4d2a6] font-medium">10,000+ media followers</span>. I led finance and external partnerships.</p>
-            <ul class="space-y-2">
-              <li class="bullet-item-back font-body text-sm text-white/75"><span>Cultivated sponsorships and partnerships for gender equality programming</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Organized "Vuc Gioi Han" flagship event</span></li>
-            <li class="bullet-item-back font-body text-sm text-white/75"><span>Raised 28M VND for Breast Cancer Network Vietnam</span></li>
-            </ul>
-            <p class="flip-hint">click again to flip back</p>
-            <div class="flex flex-wrap gap-1.5 pt-2">
-              <span class="tag-pill-back">partnerships</span>
-          <span class="tag-pill-back">fundraising</span>
-          <span class="tag-pill-back">gender equity</span>
-          <span class="tag-pill-back">external relations</span>
-          <span class="tag-pill-back">social impact</span>
-            </div>
-          </div>
-
-        </div>
-      </div>
-
-    </div>
-  </section>
-</div>
-
-<!-- Contact Strip -->
-<section class="py-24 bg-surface-container-low border-t border-outline-variant/10">
-  <div class="max-w-screen-2xl mx-auto px-8 flex flex-col md:flex-row items-center justify-between gap-8">
-    <div>
-      <p class="font-label text-[10px] tracking-[0.25em] uppercase text-primary/60 mb-2">Want to build together?</p>
-      <h3 class="font-headline text-3xl text-on-surface tracking-tight">Let's chat.</h3>
-    </div>
-    <div class="flex flex-wrap gap-4">
-      <a href="mailto:linhphuongng.work@gmail.com" class="group flex items-center gap-2 bg-surface border border-outline-variant/30 px-6 py-3 rounded-full font-label text-xs tracking-widest uppercase hover:bg-primary hover:text-on-primary hover:border-primary transition-all duration-300 text-on-surface-variant">
-        <span class="material-symbols-outlined text-base">mail</span>
-        Email
-      </a>
-      <a href="https://linkedin.com/in/phuong-linh-nguyen-" target="_blank" class="group flex items-center gap-2 bg-surface border border-outline-variant/30 px-6 py-3 rounded-full font-label text-xs tracking-widest uppercase hover:bg-primary hover:text-on-primary hover:border-primary transition-all duration-300 text-on-surface-variant">
-        <span class="material-symbols-outlined text-base">open_in_new</span>
-        LinkedIn
-      </a>
-      <a href="https://drive.google.com/file/d/17WH657P9wHj_Cy8bElt9a9oK9d4sfFd_/view?usp=sharing" class="flex items-center gap-2 bg-primary text-on-primary px-6 py-3 rounded-full font-label text-xs font-semibold tracking-widest uppercase hover:scale-[1.03] transition-transform duration-300">
-        <span class="material-symbols-outlined text-base">download</span>
-        Resume
-      </a>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<!-- Footer -->
-<footer class="w-full pt-16 pb-10 bg-surface-container-low border-t border-outline-variant/10">
-  <div class="flex flex-col md:flex-row justify-between items-start px-12 max-w-screen-2xl mx-auto gap-12">
-    <div class="max-w-xs">
-      <a href="index.html" class="font-['Libre_Caslon_Text'] text-xl mb-4 block text-primary">pling's portfolio</a>
-      <p class="font-['Montserrat'] text-[10px] tracking-widest uppercase text-on-surface-variant/70 leading-relaxed">
-        © pling's portfolio
-      </p>
-    </div>
-    <div class="flex flex-wrap gap-12">
-      <div class="space-y-4">
-        <p class="font-['Montserrat'] text-xs font-bold tracking-[0.3em] uppercase text-primary">Explore</p>
-        <div class="flex flex-col gap-2 font-['Montserrat'] text-xs tracking-widest uppercase text-on-surface-variant">
-          <a class="hover:text-primary transition-all" href="index.html">About</a>
-          <a class="hover:text-primary transition-all" href="/work">Work</a>
-          <a class="hover:text-primary transition-all" href="#">Stories</a>
-        </div>
-      </div>
-      <div class="space-y-4">
-        <p class="font-['Montserrat'] text-xs font-bold tracking-[0.3em] uppercase text-primary">Connect</p>
-        <div class="flex flex-col gap-2 font-['Montserrat'] text-xs tracking-widest uppercase text-on-surface-variant">
-          <a class="hover:text-primary transition-all" href="mailto:linhphuongng.work@gmail.com">Email</a>
-          <a class="hover:text-primary transition-all" href="https://linkedin.com/in/phuong-linh-nguyen-">LinkedIn</a>
-          <a class="hover:text-primary transition-all" href="https://drive.google.com/file/d/17WH657P9wHj_Cy8bElt9a9oK9d4sfFd_/view?usp=sharing">Resume</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</footer>
-
-<script>
-  function switchTab(tab) {
-    // Update tab buttons
-    document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-    document.getElementById('tab-' + tab).classList.add('active');
-
-    // Switch panels
-    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
-    const panel = document.getElementById('panel-' + tab);
-    panel.classList.add('active');
-
-    // Reset any flipped cards
-    document.querySelectorAll('.flip-card.flipped').forEach(c => c.classList.remove('flipped'));
-
-    // Re-trigger card animations
-    const cards = panel.querySelectorAll('.card-animate');
-    cards.forEach(card => {
-      card.style.animation = 'none';
-      card.offsetHeight; // reflow
-      card.style.animation = '';
-    });
-
-    // Scroll to just below sticky tabs
-    window.scrollTo({ top: document.querySelector('.sticky').offsetTop + 1, behavior: 'smooth' });
-  }
-
-  // Hash-based tab switching on load
-  if (window.location.hash === '#community') {
-    switchTab('community');
-  }
-
-  // Click-to-flip cards
-  document.querySelectorAll('.flip-card').forEach(card => {
-    card.addEventListener('click', e => {
-      // Don't flip if clicking a link on the back
-      if (e.target.closest('a')) return;
-      card.classList.toggle('flipped');
-    });
-  });
-
-</script>
-
-</body>
+    </main>
+    <footer>
+      <a href="mailto:linhphuongng.work@gmail.com">linhphuongng.work@gmail.com</a>
+      <a href="https://linkedin.com/in/phuong-linh-nguyen-">LinkedIn ↗</a>
+    </footer>
+  </body>
 </html>

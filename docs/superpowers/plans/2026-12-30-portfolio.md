@@ -1,6 +1,6 @@
 # Portfolio redesign implementation plan
 
-**Goal:** Implement the user's supplied portfolio brief and provide a verified local preview; do not deploy.
+**Goal:** Implement the user's supplied portfolio brief and provide a verified local preview before deployment.
 
 **Architecture:** Preserve the static HTML GitHub Pages site under `/portfolio/`. New homepage and compact archive share local CSS; native details elements expose experience cases. Small JavaScript opens hash-linked cases. Existing personal and case-study paths remain available.
 
@@ -14,18 +14,18 @@
 - Experience, Projects, About and Résumé are always visible navigation links. Relative URLs preserve the project base path.
 - Both cases can remain open. Direct #pika and #admissions loads open and scroll to the case. Native keyboard interaction; reduced motion stops the cat blink.
 - Keep all four featured projects in the specified order. No fabricated results, client screenshots, or applicant/child data.
-- Use a historical Datathon chart: public forecast notebook has no saved outputs and submission CSV has no rows. Explain this distinction and link directly to the notebook. Personal model ownership remains unverified.
+- The follow-up team repository supersedes the historical fallback. Chart monthly totals from its final submission and link to its pipeline notebook. Model ownership remains at team level.
 - Text project notes are complete destinations for Xplorators and Science& when no cleared artifact is supplied.
 - Existing August résumé destination is the provisional common link. Both candidate filenames/URLs go in handoff.
-- Git CLI cannot run because the installed Xcode Command Line Tools path is invalid. No commit, push, or deploy.
+- Git works after the restart. After preview, the user explicitly authorized committing, pushing and deploying to GitHub Pages.
 
 ## Work
 
 - [x] Audit seven HTML files, image inventory, live desktop/mobile homepage and Work, existing links and public repositories.
-- [ ] Add a behavioral browser test that fails on missing disclosures/deep-link opening.
-- [ ] Build homepage, original pixel illustration, case diagrams and responsive historical data chart.
-- [ ] Replace flip-card Work with compact archive preserving prior content and real destinations. Keep personal/case pages and correct shared links.
-- [ ] Verify 390/768/1280, keyboard, deep links, reduced motion, local links and assets, résumé, image dimensions, contrast, console and no-JavaScript use. Save screenshots and source/asset handoff.
+- [x] Add a behavioral browser test that fails on missing disclosures/deep-link opening.
+- [x] Build homepage, original pixel illustration, case diagrams and responsive historical data chart.
+- [x] Replace flip-card Work with compact archive preserving prior content and real destinations. Keep personal/case pages and correct shared links.
+- [x] Verify 390/768/1280, keyboard, deep links, reduced motion, local links and assets, résumé, image dimensions, contrast, console and no-JavaScript use. Save screenshots and source/asset handoff.
 
 ## Review focus
 
@@ -34,3 +34,5 @@
 - Local URLs must resolve under `/portfolio/`, including archive, logo and case pages.
 - Forecast results and historical observations must never be conflated.
 - Missing cleared visuals must not become fake screenshots or dead links.
+
+See [verification and source notes](../../portfolio-handoff.md) for the remaining content gaps.
